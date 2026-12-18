@@ -17,6 +17,8 @@
   const STATUSES = ['active', 'archived'];
   const ECOSYSTEMS = ['DSX', 'Raw HID', 'Other'];
   const SKELETON_COUNT = 8;
+  const NEW_DAYS = 7;
+  const UPDATED_DAYS = 30;
 
   const $ = (sel) => document.querySelector(sel);
   const grid = $('#grid');
@@ -125,9 +127,9 @@
       wrap.classList.add('is-loading');
       const img = el('img', { src: mod.cover, alt: `${mod.name} cover`, loading: 'lazy', decoding: 'async' });
       img.addEventListener('load', () => {
-        // Covers narrower than the 16:9 frame (portrait, square, tall) would
-        // lose their top under object-fit: cover; show the full image instead.
-        if (img.naturalWidth * 9 < img.naturalHeight * 16) wrap.classList.add('is-tall');
+        // Covers narrower than 3:2 (portrait, square, 4:3) would lose their
+        // top under object-fit: cover; show the full image with side bars.
+        if (img.naturalWidth / img.naturalHeight < 1.5) wrap.classList.add('is-tall');
         img.classList.add('loaded');
         wrap.classList.remove('is-loading');
       });
@@ -209,6 +211,129 @@
     return el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: `${label} ↗` });
   }
 
+  function recencyBadge(mod) {
+    if (!mod.updated) return null;
+    const t = Date.parse(`${mod.updated}T00:00:00Z`);
+    if (!Number.isFinite(t)) return null;
+    const days = Math.floor((Date.now() - t) / 86400000);
+    const title = `Updated ${mod.updated}`;
+    if (days <= NEW_DAYS) return el('span', { class: 'badge badge-new', text: 'New', title });
+    if (days <= UPDATED_DAYS) return el('span', { class: 'badge badge-updated', text: 'Updated', title });
+    return null;
+  }
+
+  function descriptionNodes(text) {
+    const nodes = [];
+    let list = null;
+    const flush = () => {
+      if (list) {
+        nodes.push(list);
+        list = null;
+      }
+    };
+    for (const raw of String(text || '').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line) {
+        flush();
+        continue;
+      }
+      if (/^[-*•]\s+/.test(line)) {
+        list = list || el('ul', { class: 'modal-list' });
+        list.append(el('li', { text: line.replace(/^[-*•]\s+/, '') }));
+        continue;
+      }
+      flush();
+      nodes.push(el('p', { text: line }));
+    }
+    flush();
+    return nodes;
+  }
+
+  let dialog = null;
+  let dialogTrigger = null;
+
+  function ensureDialog() {
+    if (dialog) return dialog;
+    dialog = el('dialog', { class: 'modal', 'aria-labelledby': 'modal-title' });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (dialogTrigger && typeof dialogTrigger.focus === 'function') dialogTrigger.focus();
+      dialogTrigger = null;
+    });
+    document.body.append(dialog);
+    return dialog;
+  }
+
+  function openDetails(mod, trigger) {
+    const d = ensureDialog();
+    dialogTrigger = trigger || null;
+
+    const closeBtn = el('button', {
+      type: 'button',
+      class: 'modal-close',
+      'aria-label': 'Close details',
+      text: '×',
+    });
+    closeBtn.addEventListener('click', () => d.close());
+
+    const authorParts = ['by '];
+    if (mod.author.url) {
+      authorParts.push(el('a', { href: mod.author.url, target: '_blank', rel: 'noopener noreferrer', text: mod.author.name }));
+    } else {
+      authorParts.push(mod.author.name);
+    }
+
+    const meta = el('dl', { class: 'modal-meta' });
+    const addMeta = (label, value) => {
+      if (!value) return;
+      meta.append(el('dt', { text: label }), el('dd', { text: value }));
+    };
+    addMeta('Features', mod.features.map((f) => FEATURE_LABELS[f] || f).join(', '));
+    addMeta('Requires', mod.requires && mod.requires.length ? mod.requires.join(' · ') : '');
+    addMeta('License', mod.license || '');
+    addMeta('Updated', mod.updated || '');
+
+    const links = el('div', { class: 'links modal-links' }, [
+      ...Object.entries(mod.links).map(([key, url]) => linkNode(key, url)),
+      copyLinkNode(mod),
+    ]);
+
+    const content = el('div', { class: 'modal-content' }, [
+      el('div', { class: 'modal-badges' }, [
+        el('span', {
+          class: `badge eco-${mod.ecosystem}`,
+          text: ECOSYSTEM_LABELS[mod.ecosystem] || mod.ecosystem,
+        }),
+        recencyBadge(mod),
+        mod.status === 'archived' ? el('span', { class: 'badge archived', text: 'Archived' }) : null,
+      ]),
+      el('h2', { id: 'modal-title', text: mod.name }),
+      el('p', { class: 'author' }, authorParts),
+      el('div', { class: 'chips' }, mod.games.map((g) => el('span', { class: 'chip', text: g }))),
+      el('p', { class: 'modal-summary', text: mod.summary }),
+      el('div', { class: 'modal-description' }, descriptionNodes(mod.description)),
+      meta,
+      links,
+    ]);
+
+    const scroll = el('div', { class: 'modal-scroll' }, [coverNode(mod), content]);
+    d.replaceChildren(closeBtn, scroll);
+    if (typeof d.showModal === 'function') {
+      if (!d.open) d.showModal();
+    } else {
+      d.setAttribute('open', '');
+    }
+    scroll.scrollTop = 0;
+  }
+
+  function detailsButton(mod) {
+    const btn = el('button', { type: 'button', class: 'link-btn', text: 'Details', title: `More about ${mod.name}` });
+    btn.addEventListener('click', () => openDetails(mod, btn));
+    return btn;
+  }
+
   function copyLinkNode(mod) {
     const btn = el('button', {
       type: 'button',
@@ -237,10 +362,13 @@
   function cardNode(mod) {
     const head = el('div', { class: 'card-head' }, [
       el('h3', { text: mod.name }),
-      el('span', {
-        class: `badge eco-${mod.ecosystem}`,
-        text: ECOSYSTEM_LABELS[mod.ecosystem] || mod.ecosystem,
-      }),
+      el('span', { class: 'card-badges' }, [
+        el('span', {
+          class: `badge eco-${mod.ecosystem}`,
+          text: ECOSYSTEM_LABELS[mod.ecosystem] || mod.ecosystem,
+        }),
+        recencyBadge(mod),
+      ]),
     ]);
     const authorParts = ['by '];
     if (mod.author.url) {
@@ -271,12 +399,27 @@
 
     const links = el('div', { class: 'links' }, [
       ...Object.entries(mod.links).map(([key, url]) => linkNode(key, url)),
+      detailsButton(mod),
       copyLinkNode(mod),
     ]);
     bodyChildren.push(links);
 
+    const cover = coverNode(mod);
+    cover.classList.add('is-clickable');
+    cover.setAttribute('role', 'button');
+    cover.setAttribute('tabindex', '0');
+    cover.setAttribute('aria-label', `Open details for ${mod.name}`);
+    const open = () => openDetails(mod, cover);
+    cover.addEventListener('click', open);
+    cover.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
+      }
+    });
+
     return el('article', { class: 'card', id: `mod-${mod.id}`, dataset: { id: mod.id } }, [
-      coverNode(mod),
+      cover,
       el('div', { class: 'card-body' }, bodyChildren),
     ]);
   }
@@ -299,6 +442,7 @@
         class: `badge eco-${mod.ecosystem}`,
         text: ECOSYSTEM_LABELS[mod.ecosystem] || mod.ecosystem,
       }),
+      recencyBadge(mod),
       mod.status === 'archived' ? el('span', { class: 'badge archived', text: 'Archived' }) : null,
     ]);
     const meta = el('p', { class: 'list-meta' }, [
@@ -318,6 +462,7 @@
     }
     const links = el('div', { class: 'links list-links' }, [
       ...Object.entries(mod.links).map(([key, url]) => linkNode(key, url)),
+      detailsButton(mod),
       copyLinkNode(mod),
     ]);
     return el('article', { class: 'list-row', id: `mod-${mod.id}`, dataset: { id: mod.id } }, [main, links]);
@@ -428,9 +573,56 @@
     syncUrl(!!push);
   }
 
+  function hasActiveFilters() {
+    const s = currentState();
+    return !!(s.q || s.game || s.eco || s.status || s.features.size || s.sort !== 'game');
+  }
+
+  function resetFilters() {
+    search.value = '';
+    gameSel.value = '';
+    ecoSel.value = '';
+    statusSel.value = '';
+    sortSel.value = 'game';
+    featureBoxes.forEach((b) => { b.checked = false; });
+    render(true);
+  }
+
+  function isTypingTarget(target) {
+    if (!(target instanceof HTMLElement)) return false;
+    if (target.isContentEditable) return true;
+    return ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
+  }
+
+  function initShortcuts() {
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === '/') {
+        if (isTypingTarget(event.target)) return;
+        if (dialog && dialog.open) return;
+        event.preventDefault();
+        search.focus();
+        search.select();
+        return;
+      }
+      if (event.key === 'Escape') {
+        if (dialog && dialog.open) return;
+        if (isTypingTarget(event.target) && event.target !== search) return;
+        if (!hasActiveFilters()) return;
+        event.preventDefault();
+        resetFilters();
+        if (event.target === search) search.blur();
+      }
+    });
+  }
+
   function initFilters() {
-    const games = [...new Set(mods.flatMap((m) => m.games))].sort((a, b) => a.localeCompare(b));
-    for (const g of games) gameSel.append(el('option', { value: g, text: g }));
+    const gameCounts = new Map();
+    for (const m of mods) {
+      for (const g of new Set(m.games)) gameCounts.set(g, (gameCounts.get(g) || 0) + 1);
+    }
+    const games = [...gameCounts.keys()].sort((a, b) => a.localeCompare(b));
+    for (const g of games) gameSel.append(el('option', { value: g, text: `${g} (${gameCounts.get(g)})` }));
     search.addEventListener('input', () => render(false));
     gameSel.addEventListener('change', () => render(true));
     ecoSel.addEventListener('change', () => render(true));
@@ -439,15 +631,8 @@
     featureBoxes.forEach((b) => b.addEventListener('change', () => render(true)));
     viewGridBtn.addEventListener('click', () => setView('grid', true));
     viewListBtn.addEventListener('click', () => setView('list', true));
-    resetBtn.addEventListener('click', () => {
-      search.value = '';
-      gameSel.value = '';
-      ecoSel.value = '';
-      statusSel.value = '';
-      sortSel.value = 'game';
-      featureBoxes.forEach((b) => { b.checked = false; });
-      render(true);
-    });
+    resetBtn.addEventListener('click', resetFilters);
+    initShortcuts();
     window.addEventListener('popstate', () => {
       applyStateFromUrl();
       render(false);
