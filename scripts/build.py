@@ -6,6 +6,7 @@ Usage:
   python scripts/build.py --out _site    # validate and write the site into _site/
 """
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -145,8 +146,14 @@ def build(out_dir):
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    shutil.copy2(ROOT / "index.html", out / "index.html")
     shutil.copytree(ROOT / "assets", out / "assets")
+    # Cache-bust CSS/JS with a content hash so a new deploy never pairs new
+    # HTML with an old cached asset (GitHub Pages caches files for 10 minutes).
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    for asset in ("assets/style.css", "assets/app.js"):
+        digest = hashlib.sha256((out / asset).read_bytes()).hexdigest()[:10]
+        html = html.replace(f'"{asset}"', f'"{asset}?v={digest}"')
+    (out / "index.html").write_text(html, encoding="utf-8")
     data_dir = out / "data"
     data_dir.mkdir()
     mods.sort(key=lambda m: (not m.get("featured", False), m["name"].lower()))
