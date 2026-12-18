@@ -214,6 +214,8 @@ input[type="search"]:focus, select:focus, button:focus-visible {
   transition: opacity .25s ease;
 }
 .cover img.loaded { opacity: 1; }
+/* Tall covers (portrait, square): keep the whole image visible, with side bars. */
+.cover.is-tall img { object-fit: contain; }
 .cover .initials { padding: 0 14px; text-align: center; opacity: .92; }
 .cover img.loaded + .initials { display: none; }
 
@@ -361,7 +363,12 @@ input[type="search"]:focus, select:focus, button:focus-visible {
   border-radius: 999px;
   background: var(--chip);
   color: var(--text);
+  border: 1px solid var(--border);
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chip { background: #2c384a; border-color: #3d4b61; }
+}
+:root[data-theme="dark"] .chip { background: #2c384a; border-color: #3d4b61; }
 
 .summary { margin: 0; font-size: .92rem; }
 
