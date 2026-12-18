@@ -125,6 +125,9 @@
       wrap.classList.add('is-loading');
       const img = el('img', { src: mod.cover, alt: `${mod.name} cover`, loading: 'lazy', decoding: 'async' });
       img.addEventListener('load', () => {
+        // Covers narrower than the 16:9 frame (portrait, square, tall) would
+        // lose their top under object-fit: cover; show the full image instead.
+        if (img.naturalWidth * 9 < img.naturalHeight * 16) wrap.classList.add('is-tall');
         img.classList.add('loaded');
         wrap.classList.remove('is-loading');
       });
