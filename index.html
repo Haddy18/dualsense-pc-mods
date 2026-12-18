@@ -47,6 +47,16 @@
           <option value="name">Mod name (A–Z)</option>
           <option value="updated">Recently updated</option>
         </select>
+        <div class="view-toggle" role="group" aria-label="Layout">
+          <button type="button" id="view-grid" class="view-btn" aria-pressed="true" title="Grid view">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+            <span>Grid</span>
+          </button>
+          <button type="button" id="view-list" class="view-btn" aria-pressed="false" title="List view">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1" y="2" width="3" height="3" rx="1"/><rect x="6" y="2" width="9" height="3" rx="1"/><rect x="1" y="7" width="3" height="3" rx="1"/><rect x="6" y="7" width="9" height="3" rx="1"/><rect x="1" y="12" width="3" height="3" rx="1"/><rect x="6" y="12" width="9" height="3" rx="1"/></svg>
+            <span>List</span>
+          </button>
+        </div>
       </div>
       <div class="control-row features" role="group" aria-label="Features">
         <span class="features-label">Features:</span>
@@ -59,7 +69,7 @@
       <p id="count" class="count" aria-live="polite"></p>
     </section>
 
-    <section id="grid" class="grid" aria-live="polite"></section>
+    <section id="grid" class="grid" aria-live="polite" aria-busy="true"></section>
     <p id="empty" class="empty" hidden>No mods match these filters.</p>
 
     <section class="about">

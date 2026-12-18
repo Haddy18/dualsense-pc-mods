@@ -10,6 +10,10 @@
   const ECOSYSTEM_LABELS = { DSX: 'DSX Mod System', 'Raw HID': 'Raw HID', Other: 'Other' };
   const LINK_LABELS = { home: 'Mod page', source: 'Source', releases: 'Releases', nexusmods: 'NexusMods' };
 
+  const VIEW_KEY = 'dualsense-pc-mods:view';
+  const VIEWS = ['grid', 'list'];
+  const SKELETON_COUNT = 8;
+
   const $ = (sel) => document.querySelector(sel);
   const grid = $('#grid');
   const empty = $('#empty');
@@ -19,9 +23,30 @@
   const ecoSel = $('#ecosystem');
   const sortSel = $('#sort');
   const resetBtn = $('#reset');
+  const viewGridBtn = $('#view-grid');
+  const viewListBtn = $('#view-list');
   const featureBoxes = Array.from(document.querySelectorAll('.features input[type="checkbox"]'));
 
   let mods = [];
+  let loading = true;
+  let view = readView();
+
+  function readView() {
+    try {
+      const saved = localStorage.getItem(VIEW_KEY);
+      return VIEWS.includes(saved) ? saved : 'grid';
+    } catch (_) {
+      return 'grid';
+    }
+  }
+
+  function saveView(value) {
+    try {
+      localStorage.setItem(VIEW_KEY, value);
+    } catch (_) {
+      // Storage can be blocked (private mode, file://); the toggle still works.
+    }
+  }
 
   function el(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
@@ -48,13 +73,60 @@
   function coverNode(mod) {
     const wrap = el('div', { class: 'cover' });
     if (mod.cover) {
+      wrap.classList.add('is-loading');
       const img = el('img', { src: mod.cover, alt: `${mod.name} cover`, loading: 'lazy', decoding: 'async' });
-      img.addEventListener('load', () => img.classList.add('loaded'));
-      img.addEventListener('error', () => img.remove());
+      img.addEventListener('load', () => {
+        img.classList.add('loaded');
+        wrap.classList.remove('is-loading');
+      });
+      img.addEventListener('error', () => {
+        img.remove();
+        wrap.classList.remove('is-loading');
+      });
       wrap.append(img);
     }
     wrap.append(el('span', { class: 'initials', text: initials(mod) }));
     return wrap;
+  }
+
+  function skeletonCard() {
+    return el('article', { class: 'card sk-card skeleton', 'aria-hidden': 'true' }, [
+      el('div', { class: 'cover sk-cover' }, [el('span', { class: 'sk-block' })]),
+      el('div', { class: 'card-body' }, [
+        el('div', { class: 'card-head' }, [
+          el('span', { class: 'sk-block sk-title' }),
+          el('span', { class: 'sk-block sk-badge' }),
+        ]),
+        el('span', { class: 'sk-block sk-line sk-short' }),
+        el('div', { class: 'sk-row' }, [
+          el('span', { class: 'sk-block sk-chip' }),
+          el('span', { class: 'sk-block sk-chip' }),
+        ]),
+        el('span', { class: 'sk-block sk-line sk-mid' }),
+        el('span', { class: 'sk-block sk-line sk-mid' }),
+        el('div', { class: 'sk-row' }, [
+          el('span', { class: 'sk-block sk-feat' }),
+          el('span', { class: 'sk-block sk-feat' }),
+        ]),
+        el('div', { class: 'sk-links' }, [
+          el('span', { class: 'sk-block' }),
+          el('span', { class: 'sk-block' }),
+        ]),
+      ]),
+    ]);
+  }
+
+  function renderSkeleton() {
+    grid.replaceChildren(...Array.from({ length: SKELETON_COUNT }, skeletonCard));
+  }
+
+  function setView(next, persist) {
+    view = VIEWS.includes(next) ? next : 'grid';
+    grid.classList.toggle('view-list', view === 'list');
+    viewGridBtn.setAttribute('aria-pressed', String(view === 'grid'));
+    viewListBtn.setAttribute('aria-pressed', String(view === 'list'));
+    if (persist) saveView(view);
+    if (loading) renderSkeleton();
   }
 
   function linkNode(key, url) {
@@ -153,6 +225,7 @@
     const state = currentState();
     const shown = sortMods(mods.filter((m) => matches(m, state)), state.sort);
     grid.replaceChildren(...shown.map(cardNode));
+    grid.setAttribute('aria-busy', 'false');
     empty.hidden = shown.length > 0;
     count.textContent = `Showing ${shown.length} of ${mods.length} mods`;
   }
@@ -165,6 +238,8 @@
     ecoSel.addEventListener('change', render);
     sortSel.addEventListener('change', render);
     featureBoxes.forEach((b) => b.addEventListener('change', render));
+    viewGridBtn.addEventListener('click', () => setView('grid', true));
+    viewListBtn.addEventListener('click', () => setView('list', true));
     resetBtn.addEventListener('click', () => {
       search.value = '';
       gameSel.value = '';
@@ -175,6 +250,10 @@
     });
   }
 
+  // Apply the saved layout and its matching skeleton before the data arrives.
+  setView(view, false);
+  count.textContent = 'Loading mods…';
+
   fetch('data/mods.json')
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -182,10 +261,14 @@
     })
     .then((data) => {
       mods = Array.isArray(data.mods) ? data.mods : [];
+      loading = false;
       initFilters();
       render();
     })
     .catch((err) => {
+      loading = false;
+      grid.replaceChildren();
+      grid.setAttribute('aria-busy', 'false');
       count.textContent = `Could not load the mod list (${err.message}).`;
     });
 })();
