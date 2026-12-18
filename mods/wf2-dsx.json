@@ -1,0 +1,26 @@
+{
+  "id": "wf2-dsx",
+  "name": "WF2_DSX",
+  "author": {
+    "name": "SYSTEMATI0N"
+  },
+  "games": [
+    "Wreckfest 2"
+  ],
+  "summary": "Adaptive triggers and light bar for Wreckfest 2.",
+  "description": "This mod includes:\n- Adaptive triggers and lightbar for Wreckfest 2 on a PS5 DualSense, via DSX. Feel the brake firm up, the wheels lock and spin, the road surface buzz through the throttle, and watch the lightbar track your RPM.",
+  "features": [
+    "triggers",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://github.com/SYSTEMATI0N/WF2_DSX"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/0ac8234ef7cb5afef14bd9437abe4063cfcc358d55b017ddfb6d46d408762c56.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

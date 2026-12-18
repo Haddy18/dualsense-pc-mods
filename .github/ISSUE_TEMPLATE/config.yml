@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add a mod with a pull request
+    url: https://github.com/Haddy18/dualsense-pc-mods/blob/main/CONTRIBUTING.md
+    about: Add mods/<id>.json and open a PR. The site deploys automatically when it is merged.

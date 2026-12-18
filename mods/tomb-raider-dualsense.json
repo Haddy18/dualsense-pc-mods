@@ -1,0 +1,27 @@
+{
+  "id": "tomb-raider-dualsense",
+  "name": "Tomb Raider DualSense Mod",
+  "author": {
+    "name": "Jexar20"
+  },
+  "games": [
+    "Tomb Raider: Game of the Year Edition"
+  ],
+  "summary": "Adaptive triggers and light bar colors that follow Lara's weapons and tools.",
+  "description": "About this mod:\nThis mod adds immersive PS5 DualSense adaptive triggers and LED effects to Tomb Raider GOTY Edition. Tested on the latest versions from Epic Games Store, Steam, and GOG. Trigger resistance and LED colors react to Lara’s weapons and tools. Fully compatible with other Tomb Raider 2013 mods.\n\nMod Features:\n- Adaptive trigger resistance changes with equipped weapons on L2 and R2\n- LED colors change dynamically based on tools/weapons\n- Triggers deactivate during menus and cutscenes, but return during gameplay\n- Smart DSX Detection with fallback and auto-restart\n\nNotes:\n- Single-player only - don’t use in multiplayer to avoid getting banned\n- Works best over Bluetooth\n- Haptic feedback and other native features are only available when using a wired connection.",
+  "features": [
+    "triggers",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System",
+    "Tested with the Steam, Epic Games and GOG versions."
+  ],
+  "links": {
+    "home": "https://www.nexusmods.com/tombraider2013/mods/125"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/c253a25987210e628c53e0bad1230eee317df465605f8f81cf48fe73835a009f.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "watchdogs-dsx-mod",
+  "name": "Watch Dogs DSX mod",
+  "author": {
+    "name": "Haddy18",
+    "url": "https://github.com/Haddy18"
+  },
+  "games": [
+    "Watch Dogs (2014)"
+  ],
+  "summary": "Adaptive triggers, haptics and lightbar for Watch Dogs (2014).",
+  "description": "L2 resists while aiming and firing clicks the trigger; in a car, L2 brakes and R2 is the throttle. The lightbar shows idle, aiming, firing and driving; haptics cover shots, aim and cars. A Lua probe through NexusTools tells the mod the game state (on foot, in a car, menu, pause, loading). Output goes to DSX's Mod System.",
+  "features": [
+    "triggers",
+    "haptics",
+    "rumble",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX 3.2+",
+    "NexusTools 1.1.14",
+    "ASI loader (winmm.dll)",
+    "PS4 or Xbox profile in DSX"
+  ],
+  "links": {
+    "home": "https://github.com/Haddy18/watchdogs-dsx-mod",
+    "source": "https://github.com/Haddy18/watchdogs-dsx-mod",
+    "releases": "https://github.com/Haddy18/watchdogs-dsx-mod/releases",
+    "nexusmods": "https://www.nexusmods.com/watchdogs/mods/491?tab=files"
+  },
+  "cover": "https://raw.githubusercontent.com/Haddy18/watchdogs-dsx-mod/master/docs/cover.jpg",
+  "license": "MIT",
+  "updated": "2026-12-16",
+  "status": "active",
+  "featured": true
+}

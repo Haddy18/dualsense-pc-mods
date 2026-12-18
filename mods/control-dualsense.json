@@ -1,0 +1,25 @@
+{
+  "id": "control-dualsense",
+  "name": "Control DualSense Mod",
+  "author": {
+    "name": "SkyExplosionist"
+  },
+  "games": [
+    "Control Ultimate Edition"
+  ],
+  "summary": "Adaptive trigger settings for every Service Weapon form.",
+  "description": "A mod for Control Ultimate Edition that adds DualSense adaptive trigger settings for all Service Weapon forms. This mod allows players with a Playstation 5 DualSense controller to play Control Ultimate Edition with adaptive triggers. The adaptive triggers are assigned based on the current weapon form.\n\nThis mod adds the following features:\n- Adaptive Triggers for both L2 and R2 for each weapon form\n- Adaptive triggers get disabled when the player is on an inner Menu or the game is paused",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://www.nexusmods.com/control/mods/108"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/394ac86d32cdc1e5192cffd9e1a010eb171b15760e5ef70f6d45afbbbeddad28.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

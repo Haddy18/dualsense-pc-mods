@@ -1,0 +1,26 @@
+{
+  "id": "gta-v-dualsense4rockstar",
+  "name": "GTA V Mod",
+  "author": {
+    "name": "Killface"
+  },
+  "games": [
+    "Grand Theft Auto V"
+  ],
+  "summary": "Adaptive triggers for every weapon.",
+  "description": "This mod includes:\n- Adds support for all weapons and switches for the adaptive triggers. Pistols and shotguns e.g. use a pistol trigger, while automatic guns will provide feedback according to their fire rate and strength (WIP) Automatic weapons will switch from semi automatic trigger mode to automatic mode once the gun starts firing.\n- (WIP)Reworked feedback during driving, depending on gear, if wheels are on ground, rpm, vehicle health etc. Adds feedback to the triggers for shifting gears.\n- adds colored speedometer, brake light (mic LED)\n- Changed Player LED, police siren loop; LED will also go into siren loop if the player is not wanted and has the vehicle's siren turned on\n- Added support for DS controller new LED layout, fixing the Wanted stars not showing up\n- Support for LemonUI for config (currently triggered with F10)",
+  "features": [
+    "triggers",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://github.com/Killface1980/DualSense4Rockstar"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/a10b785e0dbb3d2a94d945e99b2d09beb4eeba68cc45a1e81a354c44c2e4f21c.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

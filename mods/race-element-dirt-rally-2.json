@@ -1,0 +1,25 @@
+{
+  "id": "race-element-dirt-rally-2",
+  "name": "DiRT Rally 2 Mod",
+  "author": {
+    "name": "elementfuture"
+  },
+  "games": [
+    "DiRT Rally 2"
+  ],
+  "summary": "Adaptive triggers that react to braking and traction while driving.",
+  "description": "This mod includes:\n- Supports Dynamic Adaptive Triggers while driving. It allows you to feel under and oversteer during acceleration and braking.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://race.elementfuture.com/guide/DSX"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/d7193371d66cae29e6d6cf62685eb8701032e2165aed931361231a75cc20f98e.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

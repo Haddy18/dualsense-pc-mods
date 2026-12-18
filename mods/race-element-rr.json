@@ -1,0 +1,25 @@
+{
+  "id": "race-element-rr",
+  "name": "Race-Element (RR)",
+  "author": {
+    "name": "elementfuture"
+  },
+  "games": [
+    "RaceRoom"
+  ],
+  "summary": "Adaptive triggers that react to braking and traction while driving.",
+  "description": "This mod includes:\n- Supports Dynamic Adaptive Triggers while driving. It allows you to feel under and oversteer during acceleration and braking.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://race.elementfuture.com/guide/DSX"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/31db24603ffcb9cc6daa201acc93db65db74d114e6dadd06e6bf2223ea18b3c5.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

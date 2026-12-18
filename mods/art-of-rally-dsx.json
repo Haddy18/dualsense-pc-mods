@@ -1,0 +1,26 @@
+{
+  "id": "art-of-rally-dsx",
+  "name": "Art of Rally Mod",
+  "author": {
+    "name": "Theaninova"
+  },
+  "games": [
+    "Art of Rally"
+  ],
+  "summary": "Brake and throttle resistance that follows the car.",
+  "description": "This mod includes:\nBrakes:\n- Triggers will get harder the more you get to a full stop\n- As you lock up you'll feel the triggers slip\n- You will feel the triggers slip with ABS\n\nAcceleration:\n- Triggers will get lighter with higher RPM\n- Triggers will slip and vibrate as the car starts slipping\n- LEDs will fade from green to red as you reach max rpm",
+  "features": [
+    "triggers",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://github.com/Theaninova/ArtOfRallyDSX"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/f484a92b68d39c37f87e4e2e0ca2a08afcebed85d90ed5b79dd8eaa8cf6b5a19.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

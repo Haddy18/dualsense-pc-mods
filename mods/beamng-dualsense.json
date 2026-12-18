@@ -1,0 +1,30 @@
+{
+  "id": "beamng-dualsense",
+  "name": "BNG_DSX",
+  "author": {
+    "name": "Faddix",
+    "url": "https://www.beamng.com/resources/authors/faddix.485314/"
+  },
+  "games": [
+    "BeamNG.drive"
+  ],
+  "summary": "Adaptive triggers, RPM lights and gear LEDs from your car's telemetry, with in-game settings.",
+  "description": "The mod can be installed from the BeamNG.drive in-game repository (DualSense integration via DSX) or downloaded manually from the github page.\nAlthough BeamNG now supports some DualSense features (for now, only the RPM light), this mods adds support for adaptive triggers, better lightbar support (both change accordingly to car status), and gear indicatiors (on supported hardware, namely V1 controllers and DualSense Edge controllers).",
+  "features": [
+    "triggers",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System",
+    "DSX 3.2+",
+    "Needs the DSX UDP Server to be enabled"
+  ],
+  "links": {
+    "home": "https://www.beamng.com/resources/dualsense-integration-via-dsx.36016",
+    "source": "https://github.com/faddix/BeamNG_DualSense"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/e5a4cfd6990af4c134464ad6d3c708992a99e46ce8fa216fe91843761c19ac02.jpg",
+  "updated": "2026-12-16",
+  "status": "active"
+}

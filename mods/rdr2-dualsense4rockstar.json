@@ -1,0 +1,26 @@
+{
+  "id": "rdr2-dualsense4rockstar",
+  "name": "RDR 2 Mod",
+  "author": {
+    "name": "Killface"
+  },
+  "games": [
+    "Red Dead Redemption 2"
+  ],
+  "summary": "Adaptive triggers for gun recoil and weapon wear.",
+  "description": "This mod includes:\n- Adds support for the adaptive triggers for gun recoil, degradation, double action, automatic guns, gun cocking\n- Feedback depending on the state, e.g. shooting, reloading, galloping on horse\n- Supports off hand weapons and makes the left/right trigger react accordingly\n- LEDs show current player health, can indicate the stamina and underpowered health core",
+  "features": [
+    "triggers",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://github.com/Killface1980/DualSense4Rockstar"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/a10b785e0dbb3d2a94d945e99b2d09beb4eeba68cc45a1e81a354c44c2e4f21c.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

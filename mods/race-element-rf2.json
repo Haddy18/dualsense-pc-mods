@@ -1,0 +1,25 @@
+{
+  "id": "race-element-rf2",
+  "name": "rFactor 2 Mod",
+  "author": {
+    "name": "elementfuture"
+  },
+  "games": [
+    "rFactor 2"
+  ],
+  "summary": "Adaptive triggers that react to braking and traction while driving.",
+  "description": "This mod includes:\n- Supports Dynamic Adaptive Triggers while driving. It allows you to feel under and oversteer during acceleration and braking.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://race.elementfuture.com/guide/DSX"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/12bcc57c14020b0f679b68462152d388193745db3ddefeac890824ffd9e28aa5.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

@@ -1,0 +1,135 @@
+name: Submit a mod
+description: List a mod that adds DualSense support (triggers, haptics, rumble, lightbar) to a PC game. Once accepted, a pull request with your mod is opened for you.
+title: "Submit: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in the form. A maintainer reviews it; when they add the `accepted` label, a pull request with `mods/<id>.json` is opened for you, and the site is updated when it is merged.
+        Prefer git? Open a pull request directly (see CONTRIBUTING.md).
+  - type: input
+    id: name
+    attributes:
+      label: Mod name
+      description: "At most 80 characters."
+    validations:
+      required: true
+  - type: input
+    id: mod_id
+    attributes:
+      label: Mod id
+      description: "Optional: lowercase kebab-case id for the file name, e.g. my-game-dsx-mod. Leave empty to generate it from the name."
+    validations:
+      required: false
+  - type: input
+    id: author
+    attributes:
+      label: Author name
+      description: "Without @. At most 60 characters."
+    validations:
+      required: true
+  - type: input
+    id: author_url
+    attributes:
+      label: Author page
+      description: "Optional: https link to your GitHub profile or mod page."
+    validations:
+      required: false
+  - type: textarea
+    id: games
+    attributes:
+      label: Games
+      description: "Game name(s), one per line, as stores show them."
+    validations:
+      required: true
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Ecosystem
+      description: "How the mod drives the controller."
+      options:
+        - DSX Mod System
+        - Raw HID
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: "One line, at most 140 characters: what the mod does."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: "Plain text, at most 3000 characters: what it does, how it works, anything a player should know."
+    validations:
+      required: true
+  - type: checkboxes
+    id: features
+    attributes:
+      label: Features
+      options:
+        - label: Adaptive triggers
+        - label: Haptics
+        - label: Rumble
+        - label: Lightbar
+  - type: textarea
+    id: requires
+    attributes:
+      label: Requirements
+      description: "Optional, one per line: e.g. DSX 3.2+, ASI loader, Steam Input off."
+    validations:
+      required: false
+  - type: input
+    id: home
+    attributes:
+      label: Mod page
+      description: "https link to the mod's page (GitHub, NexusMods, Steam, ModDB, etc.)."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source code
+      description: "Optional https link to the source code."
+    validations:
+      required: false
+  - type: input
+    id: releases
+    attributes:
+      label: Releases or download
+      description: "Optional https link to releases or a download page."
+    validations:
+      required: false
+  - type: input
+    id: nexusmods
+    attributes:
+      label: NexusMods page
+      description: "Optional https link to the NexusMods page."
+    validations:
+      required: false
+  - type: input
+    id: cover
+    attributes:
+      label: Cover image URL
+      description: "Optional https link to a 16:9 cover image."
+    validations:
+      required: false
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: "Optional: e.g. MIT, GPL-3.0."
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: The mod is free to download and posted by its author or with the author's permission.
+          required: true

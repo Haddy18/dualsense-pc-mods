@@ -1,0 +1,34 @@
+{
+  "id": "racingdsx",
+  "name": "RacingDSX",
+  "author": {
+    "name": "cosmii02",
+    "url": "https://github.com/cosmii02"
+  },
+  "games": [
+    "DiRT Rally",
+    "DiRT Rally 2.0",
+    "Forza Horizon 4",
+    "Forza Horizon 5",
+    "Forza Motorsport 7"
+  ],
+  "summary": "Adaptive triggers for racing games from UDP telemetry, sent to DSX.",
+  "description": "Racing telemetry to adaptive triggers: reads UDP telemetry from DiRT Rally, Forza Horizon and Forza Motorsport and sends trigger data to DSX (DualSenseX). Has a UI for trigger tuning. Archived; the README points to its successor.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    ".NET 8",
+    "DSX",
+    "UDP telemetry enabled in the game"
+  ],
+  "links": {
+    "home": "https://github.com/cosmii02/RacingDSX",
+    "source": "https://github.com/cosmii02/RacingDSX",
+    "releases": "https://github.com/cosmii02/RacingDSX/releases"
+  },
+  "license": "GPL-3.0",
+  "updated": "2026-12-13",
+  "status": "archived"
+}

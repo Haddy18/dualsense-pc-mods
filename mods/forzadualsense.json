@@ -1,0 +1,30 @@
+{
+  "id": "forzadualsense",
+  "name": "ForzaDualSense",
+  "author": {
+    "name": "patmagauran",
+    "url": "https://github.com/patmagauran"
+  },
+  "games": [
+    "Forza Horizon 4",
+    "Forza Horizon 5",
+    "Forza Motorsport 7"
+  ],
+  "summary": "Early adaptive triggers and lights for Forza games, through DSX (DualSenseX).",
+  "description": "C# program that reads Forza UDP telemetry and sends trigger and light commands to DualSenseX/DSX for Forza Horizon 4, Forza Horizon 5 and Forza Motorsport 7. Archived; the author points to cosmii02's project.",
+  "features": [
+    "triggers",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX (DualSenseX)",
+    "Forza UDP telemetry enabled"
+  ],
+  "links": {
+    "home": "https://github.com/patmagauran/ForzaDualSense",
+    "source": "https://github.com/patmagauran/ForzaDualSense"
+  },
+  "updated": "2026-10-27",
+  "status": "archived"
+}

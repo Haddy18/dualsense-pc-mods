@@ -1,0 +1,25 @@
+{
+  "id": "skyrim-triggers",
+  "name": "Skyrim Mod",
+  "author": {
+    "name": "dvize"
+  },
+  "games": [
+    "Skyrim"
+  ],
+  "summary": "Trigger effects for every weapon type.",
+  "description": "The following weapon types have trigger support:\n- Hand To Hand\n- One Handed Sword\n- One Handed Dagger\n- One Handed Axe\n- One Handed Mace\n- Two Handed Sword\n- Two Handed Axe Mace\n- Bow\n- Staves (think this is wand)\n- Magic (when you cast spell)\n- Shield\n- Torch\n- Crossbow",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://www.nexusmods.com/skyrimspecialedition/mods/66165"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/6afd40b3a40b7df7fb2535a1b0fa6a2d4948ea3e3f0ca618f7d7ac44aaf2b317.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

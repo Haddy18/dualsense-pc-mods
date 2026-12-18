@@ -1,0 +1,36 @@
+{
+  "id": "nfsmw2012-dsx-mod",
+  "name": "NFS Most Wanted (2012) DSX mod",
+  "author": {
+    "name": "Haddy18",
+    "url": "https://github.com/Haddy18"
+  },
+  "games": [
+    "Need for Speed: Most Wanted (2012)"
+  ],
+  "summary": "Adaptive triggers, haptics, rumble and lightbar for Need for Speed: Most Wanted (2012).",
+  "description": "Reads live car data from NFS13.exe, derives trigger effects and rumble, and sends them to DSX's Mod System over UDP. R2 resists with the throttle, L2 with braking, gear changes blip both triggers, and the lightbar follows RPM and braking. Effects turn off in menus, pause and loading.",
+  "features": [
+    "triggers",
+    "haptics",
+    "rumble",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX 3.2+",
+    "ASI loader (dinput8.dll)",
+    "Xbox or PS4 profile in DSX",
+    "Steam Input off"
+  ],
+  "links": {
+    "home": "https://github.com/Haddy18/nfsmw2012-dsx-mod",
+    "source": "https://github.com/Haddy18/nfsmw2012-dsx-mod",
+    "releases": "https://github.com/Haddy18/nfsmw2012-dsx-mod/releases"
+  },
+  "cover": "https://raw.githubusercontent.com/Haddy18/nfsmw2012-dsx-mod/main/docs/cover-keyart.jpg",
+  "license": "MIT",
+  "updated": "2026-12-18",
+  "status": "active",
+  "featured": true
+}

@@ -1,0 +1,25 @@
+{
+  "id": "race-element-fh5",
+  "name": "Forza Horizon 5 Mod",
+  "author": {
+    "name": "elementfuture"
+  },
+  "games": [
+    "Forza Horizon 5"
+  ],
+  "summary": "Adaptive triggers that react to braking and traction while driving.",
+  "description": "This mod includes:\n- Supports Dynamic Adaptive Triggers while driving. It allows you to feel under and oversteer during acceleration and braking.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://race.elementfuture.com/guide/DSX"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/beccc3b69d3a6c3cb12e92b901872184076180444fd0a088b8eab3ef686aa591.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

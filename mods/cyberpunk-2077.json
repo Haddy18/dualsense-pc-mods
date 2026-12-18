@@ -1,0 +1,26 @@
+{
+  "id": "cyberpunk-2077",
+  "name": "Cyberpunk 2077 Mod",
+  "author": {
+    "name": "Limai"
+  },
+  "games": [
+    "Cyberpunk 2077"
+  ],
+  "summary": "Over 100 trigger effects for weapons and vehicles.",
+  "description": "This mod includes:\n- Over 100 manually configured trigger effects for weapons and vehicles. Even supports 20 modded weapons!\n- Trigger effects for turrets and brandances.\n- Most of the different events and actions of the player affect the Touchpad LED and Player LED.\n- Shows the battery level of your controller right in the game.",
+  "features": [
+    "triggers",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://www.nexusmods.com/cyberpunk2077/mods/4156?tab=description"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/71877315284c0f9ef15c7adf96c7cbbb8915149579be0a639cc347de525759a3.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

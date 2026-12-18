@@ -1,0 +1,25 @@
+{
+  "id": "race-element-rbr",
+  "name": "Richard Burns Rally Mod",
+  "author": {
+    "name": "elementfuture"
+  },
+  "games": [
+    "Richard Burns Rally"
+  ],
+  "summary": "Adaptive triggers that react to braking and traction while driving.",
+  "description": "This mod includes:\n- Supports Dynamic Adaptive Triggers while driving. It allows you to feel under and oversteer during acceleration and braking.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://race.elementfuture.com/guide/DSX"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/e209fce82d11a023b8509925f66a90bf5a8fd76efbad762891bc0e193236b3d5.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

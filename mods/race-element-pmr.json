@@ -1,0 +1,25 @@
+{
+  "id": "race-element-pmr",
+  "name": "Project Motor Racing Mod",
+  "author": {
+    "name": "elementfuture"
+  },
+  "games": [
+    "Project Motor Racing"
+  ],
+  "summary": "Adaptive triggers that react to braking and traction while driving.",
+  "description": "This mod includes:\n- Supports Dynamic Adaptive Triggers while driving. It allows you to feel under and oversteer during acceleration and braking.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://race.elementfuture.com/guide/DSX"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/61bdd1dd50d9b1ab094088f42ac0d0b1cd6ac8d86ff6f8ba4ff976c1779bb666.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

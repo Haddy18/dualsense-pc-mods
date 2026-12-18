@@ -1,0 +1,25 @@
+{
+  "id": "race-element-lmu",
+  "name": "Le Mans Ultimate Mod",
+  "author": {
+    "name": "elementfuture"
+  },
+  "games": [
+    "Le Mans Ultimate"
+  ],
+  "summary": "Adaptive triggers that react to braking and traction while driving.",
+  "description": "This mod includes:\n- Supports Dynamic Adaptive Triggers while driving. It allows you to feel under and oversteer during acceleration and braking.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://race.elementfuture.com/guide/DSX"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/7cdecb6bb9d0bc88cc5d74dd338367edee7d25622bc3c343f0dc4543312f5273.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

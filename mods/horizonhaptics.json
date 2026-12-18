@@ -1,0 +1,32 @@
+{
+  "id": "horizonhaptics",
+  "name": "HorizonHaptics",
+  "author": {
+    "name": "haritha99ch",
+    "url": "https://github.com/haritha99ch"
+  },
+  "games": [
+    "Forza Horizon 6"
+  ],
+  "summary": "DualSense adaptive triggers, haptics and lightbar for Forza Horizon 6 from UDP telemetry.",
+  "description": "Python app that reads Forza Horizon 6 UDP telemetry and turns it into trigger resistance, wheelspin vibration, collision jolts, road-surface rumble and body haptics, plus a tachometer lightbar and gear LEDs. Has a config UI and auto-update.",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Game UDP telemetry enabled",
+    "Python",
+    "DualSense"
+  ],
+  "links": {
+    "home": "https://github.com/haritha99ch/HorizonHaptics",
+    "source": "https://github.com/haritha99ch/HorizonHaptics",
+    "releases": "https://github.com/haritha99ch/HorizonHaptics/releases"
+  },
+  "license": "MIT",
+  "updated": "2026-12-17",
+  "status": "active"
+}

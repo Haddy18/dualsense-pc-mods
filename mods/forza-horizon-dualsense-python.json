@@ -1,0 +1,28 @@
+{
+  "id": "forza-horizon-dualsense-python",
+  "name": "Forza Horizon DualSense Python",
+  "author": {
+    "name": "HamzaYslmn",
+    "url": "https://github.com/HamzaYslmn"
+  },
+  "games": [
+    "Forza Horizon 5",
+    "Forza Horizon 6"
+  ],
+  "summary": "Adaptive trigger feedback for Forza Horizon from UDP telemetry, with DSX support.",
+  "description": "Python tool that reads Forza Horizon telemetry and drives DualSense adaptive triggers, with an optional DSX (DualSenseX) output. One of the first adaptive-trigger projects for Forza on PC.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "Forza Horizon UDP telemetry enabled",
+    "Python"
+  ],
+  "links": {
+    "home": "https://github.com/HamzaYslmn/Forza-Horizon-DualSense-Python",
+    "source": "https://github.com/HamzaYslmn/Forza-Horizon-DualSense-Python"
+  },
+  "updated": "2026-12-12",
+  "status": "active"
+}

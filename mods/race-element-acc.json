@@ -1,0 +1,25 @@
+{
+  "id": "race-element-acc",
+  "name": "Race-Element (ACC)",
+  "author": {
+    "name": "elementfuture"
+  },
+  "games": [
+    "Assetto Corsa Competizione"
+  ],
+  "summary": "Adaptive triggers that react to braking and traction while driving.",
+  "description": "This mod includes:\n- Supports Dynamic Adaptive Triggers while driving. It allows you to feel under and oversteer during acceleration and braking.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://race.elementfuture.com/guide/DSX"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/7ca9287bf0ead2a204c0509942e4d0430f456d0a1bbfd9e5e23a65ffbd18c7cc.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

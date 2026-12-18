@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DualSense PC Mods — adaptive triggers, haptics and lightbar mods</title>
+  <meta name="description" content="An index of mods that add DualSense support to PC games: adaptive triggers, haptics, rumble and lightbar.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>DualSense PC Mods</h1>
+      <p class="tagline">A community index of mods that add DualSense support (adaptive triggers, haptics, rumble, lightbar) to PC games.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p>
+        Adaptive triggers are the L2 and R2 triggers that change their resistance while you play.
+        On PC, many games have no support for them, so mods read game data (memory, UDP telemetry)
+        and send trigger effects to the controller. There are two common routes:
+      </p>
+      <ul>
+        <li><strong>DSX Mod System</strong> — the mod sends trigger, rumble, haptic and lightbar data to <a href="https://store.steampowered.com/app/1812620/DSX/" target="_blank" rel="noopener">DSX</a>, and DSX drives the controller. No TrueControllerFix or direct HID access is needed.</li>
+        <li><strong>Raw HID</strong> — the mod talks to the DualSense directly. It usually needs an ASI loader, TrueControllerFix or Steam Input off, and DSX must not use the controller at the same time.</li>
+      </ul>
+    </section>
+
+    <section class="controls" aria-label="Filters">
+      <div class="control-row">
+        <input id="search" type="search" placeholder="Search mod, author, game, requirements…" aria-label="Search">
+        <select id="game" aria-label="Game">
+          <option value="">All games</option>
+        </select>
+        <select id="ecosystem" aria-label="Ecosystem">
+          <option value="">All ecosystems</option>
+          <option value="DSX">DSX Mod System</option>
+          <option value="Raw HID">Raw HID</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="sort" aria-label="Sort">
+          <option value="featured">Featured first</option>
+          <option value="name">Name (A–Z)</option>
+          <option value="updated">Recently updated</option>
+        </select>
+      </div>
+      <div class="control-row features" role="group" aria-label="Features">
+        <span class="features-label">Features:</span>
+        <label><input type="checkbox" value="triggers"> Adaptive triggers</label>
+        <label><input type="checkbox" value="haptics"> Haptics</label>
+        <label><input type="checkbox" value="rumble"> Rumble</label>
+        <label><input type="checkbox" value="lights"> Lightbar</label>
+        <button id="reset" type="button" class="reset">Reset</button>
+      </div>
+      <p id="count" class="count" aria-live="polite"></p>
+    </section>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <p id="empty" class="empty" hidden>No mods match these filters.</p>
+
+    <section class="about">
+      <h2>Add your mod</h2>
+      <p>
+        Missing a mod? Open an <a href="https://github.com/Haddy18/dualsense-pc-mods/issues/new?template=submit-mod.yml">issue with the form</a>,
+        or open a pull request that adds <code>mods/&lt;id&gt;.json</code>.
+        See <a href="https://github.com/Haddy18/dualsense-pc-mods/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.
+        Every accepted change is deployed here automatically.
+      </p>
+      <h2>Credits</h2>
+      <p>
+        DSX catalog entries come from <a href="https://github.com/Paliverse/DSX-Mods">Paliverse/DSX-Mods</a>.
+        Each mod belongs to its author(s); see the license and links on every card.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Community-maintained index. Not affiliated with DSX, Sony or the mod authors.</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

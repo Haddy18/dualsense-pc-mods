@@ -1,0 +1,26 @@
+{
+  "id": "fallout-4-triggers",
+  "name": "Fallout 4 (F4SE) Mod",
+  "author": {
+    "name": "dvize"
+  },
+  "games": [
+    "Fallout 4"
+  ],
+  "summary": "Adaptive triggers for weapons.",
+  "description": "This mod includes:\n- Supports Dynamic Adaptive Triggers weapons",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System",
+    "Needs Fallout 4 Script Extender (F4SE)."
+  ],
+  "links": {
+    "home": "https://www.nexusmods.com/fallout4/mods/62113/"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/3e8fdf7cfbf31f8f293a2db91d877e90f014d3df42998699e5ebd84eace7df1b.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

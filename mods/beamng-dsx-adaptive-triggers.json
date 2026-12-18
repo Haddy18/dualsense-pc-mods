@@ -1,0 +1,25 @@
+{
+  "id": "beamng-dsx-adaptive-triggers",
+  "name": "BeamNG.Drive Mod",
+  "author": {
+    "name": "cbethax"
+  },
+  "games": [
+    "BeamNG.Drive"
+  ],
+  "summary": "Adaptive triggers that react to braking and traction while driving.",
+  "description": "This mod includes:\n- Supports Dynamic Adaptive Triggers while driving",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://www.beamng.com/resources/dsx-dualsense-adaptive-triggers.28759/"
+  },
+  "cover": "https://paliverse.github.io/DSX-Mods/v1/covers/04bab9c2cbc16a371e9c67e5e9cf34d13aee86c7b062b5c74b4485c3c1b790fd.jpg",
+  "updated": "2026-10-28",
+  "status": "active"
+}

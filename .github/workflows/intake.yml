@@ -1,0 +1,88 @@
+# When a maintainer adds the 'accepted' label to a 'submission' issue, the issue form becomes
+# mods/<id>.json on a branch and a pull request is opened. The issue text is read as data only.
+# A pull request opened with GITHUB_TOKEN does not start other workflows; the prepare job
+# validates first. Close and re-open the PR to run the 'site' check before merging.
+name: intake
+
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  prepare:
+    if: >-
+      github.event.label.name == 'accepted' &&
+      contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      id: ${{ steps.intake.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: intake
+        name: Form to mods/<id>.json
+        run: python scripts/issue_to_mod.py "$GITHUB_EVENT_PATH"
+      - name: Validate
+        run: python scripts/build.py --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: mods/${{ steps.intake.outputs.id }}.json
+          if-no-files-found: error
+
+  pr:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check id
+        env:
+          ID: ${{ needs.prepare.outputs.id }}
+        run: '[[ "$ID" =~ ^[a-z0-9][a-z0-9-]{1,46}[a-z0-9]$ ]]'
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mod
+          path: mods
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ needs.prepare.outputs.id }}
+          ISSUE: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          branch="intake/issue-$ISSUE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A -- "mods/$ID.json"
+          git commit -m "mods/$ID from issue #$ISSUE"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "mods/$ID from issue #$ISSUE" \
+            --body "From #$ISSUE by @$AUTHOR. Closes #$ISSUE. @$AUTHOR, please check the data; a maintainer reviews and merges it."
+
+  report:
+    needs: [prepare, pr]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Tell the issue that intake failed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue comment "$ISSUE" --body "The form could not be turned into a pull request: $RUN"

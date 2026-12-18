@@ -1,0 +1,32 @@
+{
+  "id": "nfs2015-dualsense",
+  "name": "NFS 2015 DualSense Triggers",
+  "author": {
+    "name": "kovapatrik",
+    "url": "https://github.com/kovapatrik"
+  },
+  "games": [
+    "Need for Speed (2015)"
+  ],
+  "summary": "Original adaptive triggers and rumble mod for Need for Speed (2015).",
+  "description": "ASI plugin that reads speed, RPM, gear, throttle and per-wheel slip from the game's memory and drives a DualSense directly over HID. R2 resists with acceleration and wheelspin, L2 with braking and lockup, gear changes blip both triggers, and rumble covers impacts and the engine. The Haddy18 NFS DSX editions are based on this mod.",
+  "features": [
+    "triggers",
+    "rumble"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "TrueControllerFix",
+    "Steam Input off",
+    "DualSense (USB or Bluetooth)",
+    "ASI loader (dinput8.dll)"
+  ],
+  "links": {
+    "home": "https://github.com/kovapatrik/nfs2015-dualsense",
+    "source": "https://github.com/kovapatrik/nfs2015-dualsense",
+    "releases": "https://github.com/kovapatrik/nfs2015-dualsense/releases"
+  },
+  "license": "MIT",
+  "updated": "2026-12-02",
+  "status": "active"
+}
