@@ -6,13 +6,25 @@
   <title>DualSense PC Mods — adaptive triggers, haptics and lightbar mods</title>
   <meta name="description" content="An index of mods that add DualSense support to PC games: adaptive triggers, haptics, rumble and lightbar.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      const t = localStorage.getItem('dualsense-pc-mods:theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (_) {}
+  </script>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap">
-      <h1>DualSense PC Mods</h1>
-      <p class="tagline">A community index of mods that add DualSense support (adaptive triggers, haptics, rumble, lightbar) to PC games.</p>
+    <div class="wrap header-wrap">
+      <div>
+        <h1>DualSense PC Mods</h1>
+        <p class="tagline">A community index of mods that add DualSense support (adaptive triggers, haptics, rumble, lightbar) to PC games.</p>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
     </div>
   </header>
 

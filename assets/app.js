@@ -11,7 +11,11 @@
   const LINK_LABELS = { home: 'Mod page', source: 'Source', releases: 'Releases', nexusmods: 'NexusMods' };
 
   const VIEW_KEY = 'dualsense-pc-mods:view';
+  const THEME_KEY = 'dualsense-pc-mods:theme';
   const VIEWS = ['grid', 'list'];
+  const SORTS = ['game', 'featured', 'name', 'updated'];
+  const STATUSES = ['active', 'archived'];
+  const ECOSYSTEMS = ['DSX', 'Raw HID', 'Other'];
   const SKELETON_COUNT = 8;
 
   const $ = (sel) => document.querySelector(sel);
@@ -26,6 +30,7 @@
   const resetBtn = $('#reset');
   const viewGridBtn = $('#view-grid');
   const viewListBtn = $('#view-list');
+  const themeToggleBtn = $('#theme-toggle');
   const featureBoxes = Array.from(document.querySelectorAll('.features input[type="checkbox"]'));
 
   let mods = [];
@@ -48,6 +53,48 @@
     } catch (_) {
       // Storage can be blocked (private mode, file://); the toggle still works.
     }
+  }
+
+  function readTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      return saved === 'light' || saved === 'dark' ? saved : '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function prefersDark() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function effectiveTheme() {
+    const explicit = document.documentElement.dataset.theme;
+    if (explicit === 'light' || explicit === 'dark') return explicit;
+    return prefersDark() ? 'dark' : 'light';
+  }
+
+  function updateThemeButton() {
+    const dark = effectiveTheme() === 'dark';
+    const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    themeToggleBtn.title = label;
+    themeToggleBtn.setAttribute('aria-label', label);
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    else delete document.documentElement.dataset.theme;
+    updateThemeButton();
+  }
+
+  function toggleTheme() {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (_) {
+      // Storage can be blocked; the theme still applies for this page view.
+    }
+    applyTheme(next);
   }
 
   function el(tag, attrs = {}, children = []) {
@@ -129,6 +176,8 @@
           el('span', { class: 'sk-block sk-badge' }),
         ]),
         el('div', { class: 'list-meta' }, [el('span', { class: 'sk-block sk-line sk-short' })]),
+        el('span', { class: 'sk-block sk-line sk-mid' }),
+        el('span', { class: 'sk-block sk-line sk-short' }),
       ]),
       el('div', { class: 'links list-links sk-links' }, [
         el('span', { class: 'sk-block' }),
@@ -155,6 +204,31 @@
   function linkNode(key, url) {
     const label = LINK_LABELS[key] || key;
     return el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: `${label} ↗` });
+  }
+
+  function copyLinkNode(mod) {
+    const btn = el('button', {
+      type: 'button',
+      class: 'link-btn',
+      text: 'Copy link',
+      title: 'Copy a direct link to this mod',
+    });
+    btn.addEventListener('click', async () => {
+      const hash = `#mod-${mod.id}`;
+      const url = `${location.origin}${location.pathname}${location.search}${hash}`;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (_) {
+        window.prompt('Copy this link:', url);
+        return;
+      }
+      btn.textContent = 'Copied ✓';
+      try {
+        if (location.hash !== hash) history.replaceState(null, '', url);
+      } catch (_) {}
+      setTimeout(() => { btn.textContent = 'Copy link'; }, 1500);
+    });
+    return btn;
   }
 
   function cardNode(mod) {
@@ -192,14 +266,16 @@
       bodyChildren.push(el('p', { class: 'requires', text: 'Archived project — kept for reference.' }));
     }
 
-    const links = el(
-      'div',
-      { class: 'links' },
-      Object.entries(mod.links).map(([key, url]) => linkNode(key, url)),
-    );
+    const links = el('div', { class: 'links' }, [
+      ...Object.entries(mod.links).map(([key, url]) => linkNode(key, url)),
+      copyLinkNode(mod),
+    ]);
     bodyChildren.push(links);
 
-    return el('article', { class: 'card', dataset: { id: mod.id } }, [coverNode(mod), el('div', { class: 'card-body' }, bodyChildren)]);
+    return el('article', { class: 'card', id: `mod-${mod.id}`, dataset: { id: mod.id } }, [
+      coverNode(mod),
+      el('div', { class: 'card-body' }, bodyChildren),
+    ]);
   }
 
   function authorNode(mod) {
@@ -227,15 +303,21 @@
       authorNode(mod),
       mod.features.length ? ` · ${mod.features.map((f) => FEATURE_LABELS[f] || f).join(' · ')}` : '',
     ]);
-    const links = el(
-      'div',
-      { class: 'links list-links' },
-      Object.entries(mod.links).map(([key, url]) => linkNode(key, url)),
-    );
-    return el('article', { class: 'list-row', dataset: { id: mod.id } }, [
-      el('div', { class: 'list-main' }, [head, meta]),
-      links,
+    const main = el('div', { class: 'list-main' }, [
+      head,
+      meta,
+      el('p', { class: 'list-summary', text: mod.summary }),
     ]);
+    if (mod.requires && mod.requires.length) {
+      main.append(
+        el('p', { class: 'list-requires' }, [el('strong', { text: 'Requires: ' }), mod.requires.join(' · ')]),
+      );
+    }
+    const links = el('div', { class: 'links list-links' }, [
+      ...Object.entries(mod.links).map(([key, url]) => linkNode(key, url)),
+      copyLinkNode(mod),
+    ]);
+    return el('article', { class: 'list-row', id: `mod-${mod.id}`, dataset: { id: mod.id } }, [main, links]);
   }
 
   function matches(mod, state) {
@@ -285,7 +367,54 @@
     };
   }
 
-  function render() {
+  function syncUrl(push) {
+    const params = new URLSearchParams();
+    if (search.value.trim()) params.set('q', search.value.trim());
+    if (gameSel.value) params.set('game', gameSel.value);
+    if (ecoSel.value) params.set('eco', ecoSel.value);
+    if (statusSel.value) params.set('status', statusSel.value);
+    if (sortSel.value && sortSel.value !== 'game') params.set('sort', sortSel.value);
+    const feats = featureBoxes.filter((b) => b.checked).map((b) => b.value);
+    if (feats.length) params.set('feat', feats.join(','));
+    const qs = params.toString();
+    const url = `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`;
+    const current = `${location.pathname}${location.search}${location.hash}`;
+    if (url === current) return;
+    try {
+      history[push ? 'pushState' : 'replaceState'](null, '', url);
+    } catch (_) {
+      // History can be blocked on some file:// pages; filters still work.
+    }
+  }
+
+  function applyStateFromUrl() {
+    const params = new URLSearchParams(location.search);
+    search.value = params.get('q') || '';
+    const game = params.get('game') || '';
+    gameSel.value = Array.from(gameSel.options).some((o) => o.value === game) ? game : '';
+    const eco = params.get('eco') || '';
+    ecoSel.value = ECOSYSTEMS.includes(eco) ? eco : '';
+    const status = params.get('status') || '';
+    statusSel.value = STATUSES.includes(status) ? status : '';
+    const sort = params.get('sort') || 'game';
+    sortSel.value = SORTS.includes(sort) ? sort : 'game';
+    const feats = new Set((params.get('feat') || '').split(',').filter((f) => FEATURE_LABELS[f]));
+    featureBoxes.forEach((b) => { b.checked = feats.has(b.value); });
+  }
+
+  function focusHash() {
+    const raw = location.hash.slice(1);
+    if (!raw.startsWith('mod-')) return;
+    const node = document.getElementById(raw);
+    if (!node) return;
+    requestAnimationFrame(() => {
+      node.scrollIntoView({ block: 'center' });
+      node.classList.add('is-target');
+      setTimeout(() => node.classList.remove('is-target'), 2200);
+    });
+  }
+
+  function render(push) {
     const state = currentState();
     const shown = sortMods(mods.filter((m) => matches(m, state)), state.sort);
     const make = view === 'list' ? listRowNode : cardNode;
@@ -293,17 +422,18 @@
     grid.setAttribute('aria-busy', 'false');
     empty.hidden = shown.length > 0;
     count.textContent = `Showing ${shown.length} of ${mods.length} mods`;
+    syncUrl(!!push);
   }
 
   function initFilters() {
     const games = [...new Set(mods.flatMap((m) => m.games))].sort((a, b) => a.localeCompare(b));
     for (const g of games) gameSel.append(el('option', { value: g, text: g }));
-    search.addEventListener('input', render);
-    gameSel.addEventListener('change', render);
-    ecoSel.addEventListener('change', render);
-    statusSel.addEventListener('change', render);
-    sortSel.addEventListener('change', render);
-    featureBoxes.forEach((b) => b.addEventListener('change', render));
+    search.addEventListener('input', () => render(false));
+    gameSel.addEventListener('change', () => render(true));
+    ecoSel.addEventListener('change', () => render(true));
+    statusSel.addEventListener('change', () => render(true));
+    sortSel.addEventListener('change', () => render(true));
+    featureBoxes.forEach((b) => b.addEventListener('change', () => render(true)));
     viewGridBtn.addEventListener('click', () => setView('grid', true));
     viewListBtn.addEventListener('click', () => setView('list', true));
     resetBtn.addEventListener('click', () => {
@@ -313,8 +443,21 @@
       statusSel.value = '';
       sortSel.value = 'game';
       featureBoxes.forEach((b) => { b.checked = false; });
-      render();
+      render(true);
     });
+    window.addEventListener('popstate', () => {
+      applyStateFromUrl();
+      render(false);
+      focusHash();
+    });
+    window.addEventListener('hashchange', focusHash);
+  }
+
+  applyTheme(readTheme());
+  themeToggleBtn.addEventListener('click', toggleTheme);
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', updateThemeButton);
   }
 
   // Apply the saved layout and its matching skeleton before the data arrives.
@@ -331,7 +474,9 @@
       loading = false;
       initialized = true;
       initFilters();
-      render();
+      applyStateFromUrl();
+      render(false);
+      focusHash();
     })
     .catch((err) => {
       loading = false;

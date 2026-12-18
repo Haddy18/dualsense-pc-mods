@@ -1,0 +1,30 @@
+# Checks the links of every mod in mods/*.json. Report only: it never fails the build.
+# Runs on pull requests that touch mods or the checker, and on manual dispatch.
+# (GitHub's schedule trigger does not fire reliably on this account.)
+name: check-links
+
+on:
+  pull_request:
+    paths:
+      - "mods/**.json"
+      - "scripts/check_links.py"
+      - ".github/workflows/check-links.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check mod links (report only)
+        run: python scripts/check_links.py
