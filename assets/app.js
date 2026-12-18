@@ -21,6 +21,7 @@
   const search = $('#search');
   const gameSel = $('#game');
   const ecoSel = $('#ecosystem');
+  const statusSel = $('#status');
   const sortSel = $('#sort');
   const resetBtn = $('#reset');
   const viewGridBtn = $('#view-grid');
@@ -121,8 +122,10 @@
     return el('article', { class: 'list-row sk-list-row skeleton', 'aria-hidden': 'true' }, [
       el('div', { class: 'list-main' }, [
         el('div', { class: 'list-head' }, [
-          el('span', { class: 'sk-block sk-game' }),
-          el('span', { class: 'sk-block sk-mod' }),
+          el('div', { class: 'list-title' }, [
+            el('span', { class: 'sk-block sk-game' }),
+            el('span', { class: 'sk-block sk-mod' }),
+          ]),
           el('span', { class: 'sk-block sk-badge' }),
         ]),
         el('div', { class: 'list-meta' }, [el('span', { class: 'sk-block sk-line sk-short' })]),
@@ -241,6 +244,10 @@
     for (const f of state.features) {
       if (!mod.features.includes(f)) return false;
     }
+    if (state.status) {
+      const archived = mod.status === 'archived';
+      if ((state.status === 'archived') !== archived) return false;
+    }
     if (state.q) {
       const haystack = [
         mod.name, mod.author.name, mod.games.join(' '), mod.summary, mod.description,
@@ -272,6 +279,7 @@
       q: search.value.trim(),
       game: gameSel.value,
       eco: ecoSel.value,
+      status: statusSel.value,
       features: new Set(featureBoxes.filter((b) => b.checked).map((b) => b.value)),
       sort: sortSel.value,
     };
@@ -293,6 +301,7 @@
     search.addEventListener('input', render);
     gameSel.addEventListener('change', render);
     ecoSel.addEventListener('change', render);
+    statusSel.addEventListener('change', render);
     sortSel.addEventListener('change', render);
     featureBoxes.forEach((b) => b.addEventListener('change', render));
     viewGridBtn.addEventListener('click', () => setView('grid', true));
@@ -301,6 +310,7 @@
       search.value = '';
       gameSel.value = '';
       ecoSel.value = '';
+      statusSel.value = '';
       sortSel.value = 'game';
       featureBoxes.forEach((b) => { b.checked = false; });
       render();
