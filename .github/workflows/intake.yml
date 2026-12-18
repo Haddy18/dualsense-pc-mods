@@ -12,9 +12,12 @@ permissions: {}
 
 jobs:
   prepare:
+    # Only the repository owner accepts a submission (adds the 'accepted' label).
+    # The PR this job opens is never merged automatically: the owner reviews and merges it.
     if: >-
       github.event.label.name == 'accepted' &&
-      contains(github.event.issue.labels.*.name, 'submission')
+      contains(github.event.issue.labels.*.name, 'submission') &&
+      github.event.sender.login == github.repository_owner
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -1,0 +1,27 @@
+{
+  "id": "rdr2-dualsense-oldkrab",
+  "name": "DualSense for RDR2",
+  "author": {
+    "name": "OldKrab",
+    "url": "https://github.com/OldKrab"
+  },
+  "games": [
+    "Red Dead Redemption 2"
+  ],
+  "summary": "Full DualSense support for RDR2: triggers per weapon, haptics, lightbar, speaker and mic.",
+  "description": "ScriptHookRDR2 .asi mod that adds adaptive triggers per weapon, voice-coil haptics, dialogue you can feel (experimental), lightbar, speaker and microphone (beta), all driven by the game state. Download from Nexus Mods or GitHub releases; read release/README.txt for setup.",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "ScriptHookRDR2"
+  ],
+  "links": {
+    "home": "https://github.com/OldKrab/rdr2-dualsense",
+    "releases": "https://github.com/OldKrab/rdr2-dualsense/releases"
+  },
+  "updated": "2026-11-24"
+}

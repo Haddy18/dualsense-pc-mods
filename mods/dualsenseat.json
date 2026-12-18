@@ -1,0 +1,33 @@
+{
+  "id": "dualsenseat",
+  "name": "DualSenseAT (discontinued)",
+  "author": {
+    "name": "josealissonbr",
+    "url": "https://github.com/josealissonbr"
+  },
+  "games": [
+    "Euro Truck Simulator 2",
+    "God of War",
+    "Grand Theft Auto V",
+    "Rocket League",
+    "Death Stranding",
+    "Resident Evil 5",
+    "Resident Evil 4",
+    "Skyrim Special Edition"
+  ],
+  "summary": "Hub app with adaptive-trigger profiles for several PC games (discontinued).",
+  "description": "DualSenseAT is a central hub app for the PS5 DualSense that adds adaptive-trigger support to several PC games through the DualSenseX/DSX API.\n\nSupported games:\n- Euro Truck Simulator 2 (Steam)\n- God of War\n- Grand Theft Auto V\n- Rocket League\n- Death Stranding\n- Resident Evil 5 (Steam)\n- Resident Evil 4\n- Skyrim Special Edition (Steam)\n\nThe project is archived; the author says it is being redone. Fix it yourself or use it to create a new one.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX (DualSenseX) installed and running"
+  ],
+  "links": {
+    "home": "https://github.com/josealissonbr/DualSenseAT",
+    "releases": "https://github.com/josealissonbr/DualSenseAT/releases"
+  },
+  "updated": "2024-11-20",
+  "status": "archived"
+}

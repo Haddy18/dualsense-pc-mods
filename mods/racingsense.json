@@ -1,0 +1,29 @@
+{
+  "id": "racingsense",
+  "name": "RacingSense",
+  "author": {
+    "name": "Micah-Zheng",
+    "url": "https://github.com/Micah-Zheng"
+  },
+  "games": [
+    "Forza Horizon",
+    "Forza Motorsport",
+    "DiRT Rally"
+  ],
+  "summary": "Telemetry-driven adaptive triggers, vibration and RPM lights for Forza and DiRT.",
+  "description": "Utility that reads Forza and DiRT UDP telemetry and maps braking, throttle, slip and RPM to DualSense triggers, vibration and lightbar. Three output modes: direct DualSense, Xbox mapping via ViGEmBus, or DSX. WebView2 UI; includes a Forza Horizon 6 config.",
+  "features": [
+    "triggers",
+    "rumble",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Forza or DiRT UDP telemetry"
+  ],
+  "links": {
+    "home": "https://github.com/Micah-Zheng/RacingSense"
+  },
+  "license": "GPL-3.0",
+  "updated": "2026-05-18"
+}

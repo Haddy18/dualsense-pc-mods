@@ -15,14 +15,15 @@ Thanks for adding a mod to **DualSense PC Mods**. There are two ways: a pull req
 
 5. Open the pull request and fill the template.
 
-When the pull request is merged to `main`, the `site` workflow rebuilds and deploys <https://haddy18.github.io/dualsense-pc-mods/> automatically.
+The repository owner reviews and merges every pull request. When it is merged to `main`, the `site` workflow rebuilds and deploys <https://haddy18.github.io/dualsense-pc-mods/> automatically.
 
 ## Option 2: issue form
 
 Open a new issue and pick **Submit a mod**. Fill in the form.
 
-- A maintainer reviews it and adds the `accepted` label.
+- The repository owner reviews it and adds the `accepted` label.
 - The `intake` workflow converts the form into `mods/<id>.json` and opens a pull request on branch `intake/issue-<number>`.
+- The repository owner reviews and merges that pull request; nothing is published without the owner's approval.
 - Close and re-open that pull request if you want the `site` check to run on it (pull requests opened by the bot do not start workflows by themselves).
 
 ## Rules for a listing

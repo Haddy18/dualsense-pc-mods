@@ -1,0 +1,26 @@
+{
+  "id": "tarkov-dsx",
+  "name": "TarkovDSX",
+  "author": {
+    "name": "dvize",
+    "url": "https://github.com/dvize"
+  },
+  "games": [
+    "Escape from Tarkov"
+  ],
+  "summary": "Use DSX adaptive triggers with Escape from Tarkov.",
+  "description": "Tool that adds DSX adaptive-trigger support to Escape from Tarkov. Developed with the Steam version of DSX (~5.99); the older free DualSenseX version only partly works (no lights or vibrating triggers).",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX (Steam version) with UDP enabled"
+  ],
+  "links": {
+    "home": "https://github.com/dvize/TarkovDSX",
+    "releases": "https://github.com/dvize/TarkovDSX/releases"
+  },
+  "license": "MIT",
+  "updated": "2024-04-10"
+}

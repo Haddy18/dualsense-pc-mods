@@ -1,0 +1,24 @@
+{
+  "id": "fc3-dsx-mod",
+  "name": "FC3 DSX Mod",
+  "author": {
+    "name": "ErgoProxy12",
+    "url": "https://github.com/ErgoProxy12"
+  },
+  "games": [
+    "Far Cry 3"
+  ],
+  "summary": "Adaptive triggers and trigger haptics for Far Cry 3 through DSX.",
+  "description": "Mod for Far Cry 3 on Windows that reads game memory (shots, reload, weapon, aiming) and sends commands to DSX over UDP. R2 resistance per weapon (36 weapon profiles), recoil pulse in the trigger on each shot, continuous vibration for automatic fire, reload effect and L2 tension while aiming.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX with UDP enabled"
+  ],
+  "links": {
+    "home": "https://github.com/ErgoProxy12/fc3-dsx-mod"
+  },
+  "updated": "2026-06-17"
+}

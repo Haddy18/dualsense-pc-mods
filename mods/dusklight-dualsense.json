@@ -1,0 +1,27 @@
+{
+  "id": "dusklight-dualsense",
+  "name": "DualSense Effects (Dusklight)",
+  "author": {
+    "name": "KevinX8",
+    "url": "https://github.com/KevinX8"
+  },
+  "games": [
+    "Dusklight (The Legend of Zelda: Twilight Princess PC port)"
+  ],
+  "summary": "Sound-driven haptics, controller speaker, adaptive triggers and lightbar for Dusklight.",
+  "description": "DualSense mod for Dusklight over USB. Every effect can be tuned in Mods -> DualSense Effects -> Open Settings.\n\n- Sound-driven haptics from the game's sound effects, with per-group strength\n- Game rumble on the actuators or SDL motor emulation\n- Controller speaker (Midna's call and voice, Wii Remote sounds)\n- Adaptive triggers\n- Lightbar and player LEDs",
+  "features": [
+    "triggers",
+    "haptics",
+    "rumble",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "DualSense over USB"
+  ],
+  "links": {
+    "home": "https://github.com/KevinX8/dusklight-dualsense-mod"
+  },
+  "updated": "2026-11-05"
+}

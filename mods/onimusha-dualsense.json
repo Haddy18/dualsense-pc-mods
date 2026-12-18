@@ -1,0 +1,28 @@
+{
+  "id": "onimusha-dualsense",
+  "name": "Onimusha DualSense",
+  "author": {
+    "name": "AInine9",
+    "url": "https://github.com/AInine9"
+  },
+  "games": [
+    "Onimusha: Way of the Sword"
+  ],
+  "summary": "Sound- and action-based DualSense haptics and adaptive triggers for Onimusha.",
+  "description": "Unofficial DualSense mod for Onimusha: Way of the Sword. It adds sound- and action-based haptic feedback and adaptive-trigger effects. It does not reproduce the PS5's haptics; it generates haptic files from the game's sound effects.\n\nAlso available on Nexus Mods.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    ".NET 10 Runtime (Windows x64)",
+    "DualSense over USB recommended"
+  ],
+  "links": {
+    "home": "https://github.com/AInine9/Onimusha-DualSense",
+    "nexusmods": "https://www.nexusmods.com/onimushawayofthesword/mods/137"
+  },
+  "license": "MIT",
+  "updated": "2026-10-11"
+}

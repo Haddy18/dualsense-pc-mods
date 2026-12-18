@@ -131,8 +131,10 @@
       arr.sort((a, b) => a.name.localeCompare(b.name));
     } else if (sort === 'updated') {
       arr.sort((a, b) => (b.updated || '').localeCompare(a.updated || '') || a.name.localeCompare(b.name));
-    } else {
+    } else if (sort === 'featured') {
       arr.sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || a.name.localeCompare(b.name));
+    } else {
+      arr.sort((a, b) => (a.games[0] || '').localeCompare(b.games[0] || '', undefined, { sensitivity: 'base' }) || a.name.localeCompare(b.name));
     }
     return arr;
   }
@@ -167,7 +169,7 @@
       search.value = '';
       gameSel.value = '';
       ecoSel.value = '';
-      sortSel.value = 'featured';
+      sortSel.value = 'game';
       featureBoxes.forEach((b) => { b.checked = false; });
       render();
     });

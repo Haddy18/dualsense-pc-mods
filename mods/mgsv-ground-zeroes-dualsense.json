@@ -1,0 +1,26 @@
+{
+  "id": "mgsv-ground-zeroes-dualsense",
+  "name": "MGSV: Ground Zeroes DualSense Mod",
+  "author": {
+    "name": "WujekFoliarz",
+    "url": "https://github.com/WujekFoliarz"
+  },
+  "games": [
+    "Metal Gear Solid V: Ground Zeroes"
+  ],
+  "summary": "Adaptive triggers and haptic feedback for Metal Gear Solid V: Ground Zeroes.",
+  "description": "External modification that adds DualSense features to Metal Gear Solid V: Ground Zeroes. Drop the files in the game folder.\n\nFeatures:\n- Adaptive triggers\n- Haptic feedback for the iDroid\n\nUSB is recommended. If you disconnect the controller while playing, restart the game.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "ViGEmBus",
+    "USB recommended"
+  ],
+  "links": {
+    "home": "https://github.com/WujekFoliarz/MGSV-Ground-Zeros-DualSenseMOD"
+  },
+  "updated": "2024-07-12"
+}

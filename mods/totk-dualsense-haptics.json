@@ -1,0 +1,27 @@
+{
+  "id": "totk-dualsense-haptics",
+  "name": "TotK DualSense Haptics",
+  "author": {
+    "name": "zyfzs5666",
+    "url": "https://github.com/zyfzs5666"
+  },
+  "games": [
+    "The Legend of Zelda: Tears of the Kingdom"
+  ],
+  "summary": "Windows DualSense haptics, shield/bow triggers and battery status for TotK Recomp.",
+  "description": "DualSense haptics extension for The Legend of Zelda: Tears of the Kingdom in TotK Recomp on Windows: weapon, footstep and landing haptics, L2 shield and R2 bow resistance, a console to preview effects, and automatically saved settings. Needs a real DualSense over USB.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "TotK Recomp 0.5.0+",
+    "DualSense over USB"
+  ],
+  "links": {
+    "home": "https://github.com/zyfzs5666/Zelda-TOTK-DualSense"
+  },
+  "license": "MIT",
+  "updated": "2026-12-04"
+}

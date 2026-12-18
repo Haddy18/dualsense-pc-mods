@@ -1,0 +1,27 @@
+{
+  "id": "acc-dualsense-feedback",
+  "name": "ACC DualSense Feedback",
+  "author": {
+    "name": "Adudumax",
+    "url": "https://github.com/Adudumax"
+  },
+  "games": [
+    "Assetto Corsa Competizione"
+  ],
+  "summary": "Companion app for ACC with adaptive triggers, ABS/traction cues and haptic feedback.",
+  "description": "Lightweight Windows companion for Assetto Corsa Competizione. Connect the controller, open the app and drive: progressive L2 brake resistance, lighter R2 throttle, ABS/wheel-lock/traction-control cues, shift kicks, redline pulses and engine haptics.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Assetto Corsa Competizione (Windows)"
+  ],
+  "links": {
+    "home": "https://github.com/Adudumax/ACC-DualSense-Feedback",
+    "releases": "https://github.com/Adudumax/ACC-DualSense-Feedback/releases"
+  },
+  "license": "MIT",
+  "updated": "2026-10-29"
+}

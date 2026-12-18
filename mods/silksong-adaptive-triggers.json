@@ -1,0 +1,24 @@
+{
+  "id": "silksong-adaptive-triggers",
+  "name": "Silksong Adaptive Triggers",
+  "author": {
+    "name": "CheezyPants12",
+    "url": "https://github.com/CheezyPants12"
+  },
+  "games": [
+    "Hollow Knight: Silksong"
+  ],
+  "summary": "Adaptive triggers for Hollow Knight: Silksong through DSX or DualSenseY (UDP).",
+  "description": "Mod for Silksong that sends adaptive-trigger effects through an external app that accepts UDP requests. Tested with DSX and DualSenseY on 127.0.0.1:6969.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX or DualSenseY v2 (UDP on 127.0.0.1:6969)"
+  ],
+  "links": {
+    "home": "https://github.com/CheezyPants12/Silksong-Adaptive-Triggers"
+  },
+  "updated": "2026-04-12"
+}

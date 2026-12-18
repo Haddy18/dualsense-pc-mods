@@ -1,0 +1,26 @@
+{
+  "id": "doom-2016-dualsense-mod",
+  "name": "DOOM (2016) DualSense Mod",
+  "author": {
+    "name": "tpetsas",
+    "url": "https://github.com/tpetsas"
+  },
+  "games": [
+    "DOOM (2016)"
+  ],
+  "summary": "Adaptive triggers for every DOOM (2016) weapon based on the weapon in use.",
+  "description": "Mod for DOOM (2016) that adds DualSense adaptive triggers. L2 and R2 effects are assigned based on the current weapon and its mods, and are disabled in menus and when paused.\n\nInstaller available on GitHub releases; Epic users must add the game to Steam first.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://github.com/tpetsas/doom-2016-dualsense-mod",
+    "releases": "https://github.com/tpetsas/doom-2016-dualsense-mod/releases"
+  },
+  "license": "MIT",
+  "updated": "2026-03-23"
+}

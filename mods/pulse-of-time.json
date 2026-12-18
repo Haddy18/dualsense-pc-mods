@@ -1,0 +1,28 @@
+{
+  "id": "pulse-of-time",
+  "name": "Pulse of Time",
+  "author": {
+    "name": "Balemuni",
+    "url": "https://github.com/Balemuni"
+  },
+  "games": [
+    "The Legend of Zelda: Ocarina of Time (Switch 2)"
+  ],
+  "summary": "Full DualSense haptics, triggers and lights for Ocarina of Time in the Lichii emulator.",
+  "description": "Runs next to the Lichii/Fritchii emulator and plays feedback on the DualSense: 160 hand-made haptic effects, adaptive triggers for bow and tools, lightbar and player LEDs. It patches nothing in the game or emulator. Unzip the release, start the game and run PulseOfTime.exe.",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Lichii or Fritchii emulator",
+    "Ocarina of Time (Switch 2)"
+  ],
+  "links": {
+    "home": "https://github.com/Balemuni/pulse-of-time"
+  },
+  "license": "GPL-3.0",
+  "updated": "2026-11-21"
+}

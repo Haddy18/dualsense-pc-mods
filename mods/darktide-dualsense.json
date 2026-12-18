@@ -1,0 +1,29 @@
+{
+  "id": "darktide-dualsense",
+  "name": "Darktide DualSense",
+  "author": {
+    "name": "LeeDongHyun00",
+    "url": "https://github.com/LeeDongHyun00"
+  },
+  "games": [
+    "Warhammer 40,000: Darktide"
+  ],
+  "summary": "DualSense adaptive triggers and experimental haptics for Darktide on Steam.",
+  "description": "Mod that runs the game's PS5 trigger code on PC and sends the values to a USB DualSense, giving PS5-style adaptive triggers per weapon. An experimental grip haptics option is included. Needs the Darktide Mod Loader and Mod Framework; no executables or admin rights.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Darktide on Steam",
+    "Darktide Mod Loader",
+    "Darktide Mod Framework",
+    "DualSense over USB"
+  ],
+  "links": {
+    "home": "https://github.com/LeeDongHyun00/darktide-dualsense"
+  },
+  "license": "MIT",
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "stalker-gamma-dualsense",
+  "name": "DualSense GAMMA",
+  "author": {
+    "name": "VladDBC",
+    "url": "https://github.com/VladDBC"
+  },
+  "games": [
+    "S.T.A.L.K.E.R. GAMMA",
+    "S.T.A.L.K.E.R. Anomaly"
+  ],
+  "summary": "Wired DualSense support for S.T.A.L.K.E.R. GAMMA: triggers, haptics, lightbar and speaker.",
+  "description": "Plug-and-play addon for S.T.A.L.K.E.R. GAMMA/Anomaly with a wired DualSense. It combines a gamedata Lua/MCM addon with a small Windows companion. No Steam Input, DSX, ViGEm, HidHide or custom driver is needed.\n\nFeatures: gun and aim trigger resistance, recoil/hit haptics, lightbar, speaker cues, touchpad and motion controls, MCM configuration.",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "DualSense over USB",
+    "S.T.A.L.K.E.R. GAMMA or Anomaly"
+  ],
+  "links": {
+    "home": "https://github.com/VladDBC/dualsense-gamma"
+  },
+  "license": "MIT",
+  "updated": "2026-07-18"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "gtasa-dualsense-mod",
+  "name": "GTA San Andreas DualSense Mod",
+  "author": {
+    "name": "carlostmj",
+    "url": "https://github.com/carlostmj"
+  },
+  "games": [
+    "Grand Theft Auto: San Andreas"
+  ],
+  "summary": "Native DualSense mod for GTA San Andreas: triggers, haptics, lightbar and menu navigation.",
+  "description": "Universal controller mod for GTA San Andreas on PC that talks to the DualSense/DualShock 4 directly over HID (USB and Bluetooth).\n\nFeatures:\n- Contextual adaptive triggers\n- High-fidelity haptic rumble\n- Dynamic RGB lightbar (health, wanted level, weapons and more)\n- Enhanced free aim and menu navigation\n- PlayStation button prompts",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Grand Theft Auto: San Andreas (PC)"
+  ],
+  "links": {
+    "home": "https://github.com/carlostmj/gtasa-dualsense-mod"
+  },
+  "updated": "2026-09-13"
+}

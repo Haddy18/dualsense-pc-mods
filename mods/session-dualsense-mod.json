@@ -1,0 +1,26 @@
+{
+  "id": "session-dualsense-mod",
+  "name": "Session DualSense Mod",
+  "author": {
+    "name": "rafaelvaloto",
+    "url": "https://github.com/rafaelvaloto"
+  },
+  "games": [
+    "Session: Skate Sim"
+  ],
+  "summary": "Native DualSense haptics and adaptive triggers for Session: Skate Sim over USB or Bluetooth.",
+  "description": "Native mod for Session: Skate Sim that communicates directly with the DualSense for audio haptics and adaptive triggers over USB or Bluetooth. No DS4Windows or paid software needed. Update to v0.0.13 for the Bluetooth input lag fix.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Session: Skate Sim (PC)"
+  ],
+  "links": {
+    "home": "https://github.com/rafaelvaloto/Session-Dualsense-Mod"
+  },
+  "license": "MIT",
+  "updated": "2026-08-30"
+}

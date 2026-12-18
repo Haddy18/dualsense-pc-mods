@@ -1,0 +1,26 @@
+{
+  "id": "death-stranding-dualsense-bb",
+  "name": "Death Stranding DualSense BB Audio & Haptics",
+  "author": {
+    "name": "Gythiro",
+    "url": "https://github.com/Gythiro"
+  },
+  "games": [
+    "Death Stranding: Director's Cut"
+  ],
+  "summary": "Fixes DualSense speaker, HD haptics and adaptive triggers in Death Stranding: Director's Cut.",
+  "description": "Clean-room reimplementation and extension of Nexus Mods #110 (XAudio2_9.dll fix) for Death Stranding: Director's Cut on Steam/Epic. It fixes PC audio problems so controller speaker (BB voice), 4-channel 48 kHz HD haptics and adaptive triggers work at the same time.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Death Stranding: Director's Cut (PC)"
+  ],
+  "links": {
+    "home": "https://github.com/Gythiro/DualSense_BB_Audio_Fix"
+  },
+  "license": "MIT",
+  "updated": "2026-11-11"
+}

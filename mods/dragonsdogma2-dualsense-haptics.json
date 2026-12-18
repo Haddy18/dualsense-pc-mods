@@ -1,0 +1,26 @@
+{
+  "id": "dragonsdogma2-dualsense-haptics",
+  "name": "Dragon's Dogma 2 DualSense Haptics",
+  "author": {
+    "name": "AInine9",
+    "url": "https://github.com/AInine9"
+  },
+  "games": [
+    "Dragon's Dogma 2"
+  ],
+  "summary": "Sound-based DualSense haptics for Dragon's Dogma 2; adaptive triggers not included.",
+  "description": "Unofficial DualSense haptics mod for Dragon's Dogma 2 on PC. On USB it prioritises the game's native HD haptics and plays haptics generated from sound effects for supported actions; ordinary rumble is suppressed while active. Adaptive triggers are not implemented.",
+  "features": [
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    ".NET 10 Runtime (Windows x64)",
+    "DualSense over USB recommended"
+  ],
+  "links": {
+    "home": "https://github.com/AInine9/DragonsDogma2-DualSense-Haptics"
+  },
+  "license": "MIT",
+  "updated": "2026-10-19"
+}

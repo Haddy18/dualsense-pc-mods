@@ -1,0 +1,27 @@
+{
+  "id": "fh6-dsx-trigger-bridge",
+  "name": "FH6 DSX Trigger Bridge",
+  "author": {
+    "name": "serdargh",
+    "url": "https://github.com/serdargh"
+  },
+  "games": [
+    "Forza Horizon 6"
+  ],
+  "summary": "Forza telemetry to DSX adaptive-trigger bridge for Forza Horizon.",
+  "description": "Small tool that reads Forza telemetry and sends trigger commands to DSX without editing game files. Enable DSX Incoming UDP on 127.0.0.1:6969 and Forza Data Out on 127.0.0.1:5300.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX 3+ with Incoming UDP on 127.0.0.1:6969",
+    "Node.js",
+    "Forza Data Out enabled"
+  ],
+  "links": {
+    "home": "https://github.com/serdargh/forza-horizon-6-dualsense-adaptive-trigger"
+  },
+  "license": "MIT",
+  "updated": "2026-05-27"
+}

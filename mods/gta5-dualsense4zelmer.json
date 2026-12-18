@@ -1,0 +1,29 @@
+{
+  "id": "gta5-dualsense4zelmer",
+  "name": "dualsense4GTA5",
+  "author": {
+    "name": "zelmer69",
+    "url": "https://github.com/zelmer69"
+  },
+  "games": [
+    "Grand Theft Auto V"
+  ],
+  "summary": "Adaptive triggers for GTA V weapon categories through DSX (no longer supported).",
+  "description": "Adds adaptive triggers to GTA V through DSX, with different trigger effects per weapon category.\n\nSetup: enable UDP in DSX, install ScriptHook V, ScriptHookVDotNet and NativeUI, then copy the scripts folder into the GTA V root. The author no longer supports the mod and it may not work with newer versions.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX (Steam version 1.4+) with UDP enabled",
+    "ScriptHook V",
+    "ScriptHookVDotNet",
+    "NativeUI"
+  ],
+  "links": {
+    "home": "https://github.com/zelmer69/dualsense4GTA5"
+  },
+  "license": "GPL-3.0",
+  "updated": "2025-06-19",
+  "status": "archived"
+}

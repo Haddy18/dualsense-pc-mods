@@ -1,0 +1,29 @@
+{
+  "id": "beamng-enhanced-dualsense",
+  "name": "Enhanced PS5 DualSense Haptics (BeamNG)",
+  "author": {
+    "name": "ragnarok179",
+    "url": "https://github.com/ragnarok179"
+  },
+  "games": [
+    "BeamNG.drive"
+  ],
+  "summary": "Physics-driven haptics, triggers and lighting for BeamNG without DSX or DS4Windows.",
+  "description": "Brings full DualSense feedback to BeamNG.drive with a small dedicated bridge that talks directly to the controller over USB or Bluetooth. No DSX or DS4Windows needed.\n\nFeatures:\n- Stereo haptics for road surfaces, suspension, bumps, impacts and tyres\n- Adaptive triggers for braking, ABS, wheel lock, throttle, wheelspin, TCS and shifts\n- Dynamic lighting for RPM and rev limiter\n- Controller speaker for collision sounds\n- Bindable touchpad and motion inputs",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "BeamNG.drive",
+    "DualSense over USB or Bluetooth"
+  ],
+  "links": {
+    "home": "https://github.com/ragnarok179/Enhanced-PS5-DualSense-Haptics-Bridge",
+    "releases": "https://github.com/ragnarok179/Enhanced-PS5-DualSense-Haptics-Bridge/releases"
+  },
+  "license": "MIT",
+  "updated": "2026-12-05"
+}

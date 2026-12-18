@@ -1,0 +1,26 @@
+{
+  "id": "dualsense-haptic-translator",
+  "name": "DualSense Haptic Translator",
+  "author": {
+    "name": "hoyachoe",
+    "url": "https://github.com/hoyachoe"
+  },
+  "games": [
+    "Forza Horizon",
+    "Forza Motorsport"
+  ],
+  "summary": "Forza telemetry to DualSense haptics, adaptive triggers and HUD overlays on Windows.",
+  "description": "Converts Forza Horizon and Forza Motorsport UDP telemetry into DualSense haptic audio, adaptive-trigger feedback and configurable HUD overlays (RPM, tyres, pedals, steering, G-force, drift and more). Optional DSX output and Sound To Haptic mode.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Forza telemetry (Data Out)"
+  ],
+  "links": {
+    "home": "https://github.com/hoyachoe/DualSense-Haptic-Translator"
+  },
+  "updated": "2026-07-25"
+}

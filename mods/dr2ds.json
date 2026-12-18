@@ -1,0 +1,26 @@
+{
+  "id": "dr2ds",
+  "name": "dr2ds",
+  "author": {
+    "name": "firelight322",
+    "url": "https://github.com/firelight322"
+  },
+  "games": [
+    "DiRT Rally 2.0"
+  ],
+  "summary": "Adaptive-trigger curve tool for DiRT Rally 2 with suspension and speed effects.",
+  "description": "Small tool to enable DualSense features in DiRT Rally 2. It offers selectable brake and throttle trigger curves (constant, conventional brakes, three stage, log/linear/exponential) and reads DiRT Rally 2 telemetry for suspension compression and speed effects. Settings live in dr2ds.ini and hot reload.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "Other",
+  "requires": [
+    "DiRT Rally 2.0 (PC)",
+    "A DualSense driver or companion app (for example DSX)"
+  ],
+  "links": {
+    "home": "https://github.com/firelight322/dr2ds",
+    "releases": "https://github.com/firelight322/dr2ds/releases"
+  },
+  "updated": "2024-03-31"
+}

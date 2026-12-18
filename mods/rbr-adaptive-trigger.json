@@ -1,0 +1,29 @@
+{
+  "id": "rbr-adaptive-trigger",
+  "name": "RBR Adaptive Trigger",
+  "author": {
+    "name": "aaronfang",
+    "url": "https://github.com/aaronfang"
+  },
+  "games": [
+    "Richard Burns Rally"
+  ],
+  "summary": "Python app adding adaptive triggers, haptics and LED effects to Richard Burns Rally.",
+  "description": "Python application that gives DualSense feedback for Richard Burns Rally SSE: adaptive trigger resistance for wheel slip, lock and traction loss, haptic feedback, LED effects and optional overlays for gear shift.",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "Python 3.8+",
+    "DualSenseY-v2",
+    "DSX running",
+    "Richard Burns Rally SSE"
+  ],
+  "links": {
+    "home": "https://github.com/aaronfang/RBR_Adaptive_Trigger"
+  },
+  "updated": "2026-03-15"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "hl-alyx-dualsense",
+  "name": "HLA NoVR DualSense",
+  "author": {
+    "name": "WujekFoliarz",
+    "url": "https://github.com/WujekFoliarz"
+  },
+  "games": [
+    "Half-Life: Alyx"
+  ],
+  "summary": "Adds DualSense features to Half-Life: Alyx with the NoVR mod.",
+  "description": "Modification for HLA: NoVR that adds DualSense features. Paste the files into game\\bin\\win64, launch DualSenseY, use its controller emulation tab, then start the game with the recommended Steam Input configuration.",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Half-Life: Alyx with the NoVR mod",
+    "DualSenseY"
+  ],
+  "links": {
+    "home": "https://github.com/WujekFoliarz/HLA-NoVR-DualSense"
+  },
+  "license": "GPL-3.0",
+  "updated": "2024-08-11"
+}

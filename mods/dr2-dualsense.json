@@ -1,0 +1,26 @@
+{
+  "id": "dr2-dualsense",
+  "name": "dr2-dualsense",
+  "author": {
+    "name": "mixadze1",
+    "url": "https://github.com/mixadze1"
+  },
+  "games": [
+    "DiRT Rally 2.0"
+  ],
+  "summary": "Drop-in xinput proxy with DualSense triggers and haptics for DiRT Rally 2.0.",
+  "description": "Drop-in xinput9_1_0.dll for DiRT Rally 2.0 (PC, Steam). It reads the DualSense directly over USB or Bluetooth, presents it to the game as an Xbox controller, and drives triggers and vibration from the game's UDP telemetry. Delete the DLL to restore the stock setup.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "DiRT Rally 2.0 (Steam, PC)"
+  ],
+  "links": {
+    "home": "https://github.com/mixadze1/dr2-dualsense"
+  },
+  "license": "MIT",
+  "updated": "2026-11-04"
+}

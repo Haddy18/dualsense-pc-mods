@@ -1,0 +1,27 @@
+{
+  "id": "ets2-dualsense-triggers",
+  "name": "ETS2 DualSense Triggers",
+  "author": {
+    "name": "oktaywhite",
+    "url": "https://github.com/oktaywhite"
+  },
+  "games": [
+    "Euro Truck Simulator 2"
+  ],
+  "summary": "Native ETS2 plugin: heavy adaptive triggers, gyro steering, rumble and LEDs.",
+  "description": "Native plugin for Euro Truck Simulator 2 with a DualSense over Bluetooth or USB.\n\nFeatures: heavy-truck adaptive triggers, 1:1 gyro steering, engine/road rumble, status LEDs and an in-game overlay (INSERT). Works with Steam Input; no DS4Windows or DSX needed. The installer checks for ViGEmBus.",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Euro Truck Simulator 2",
+    "ViGEmBus"
+  ],
+  "links": {
+    "home": "https://github.com/oktaywhite/ets2-dualsense-triggers"
+  },
+  "updated": "2026-12-04"
+}

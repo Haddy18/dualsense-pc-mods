@@ -1,0 +1,27 @@
+{
+  "id": "subnautica2-dualsense-mod",
+  "name": "Subnautica 2 DualSense Mod",
+  "author": {
+    "name": "danik546783",
+    "url": "https://github.com/danik546783"
+  },
+  "games": [
+    "Subnautica 2"
+  ],
+  "summary": "Adaptive triggers and tactile feedback for Subnautica 2 via UE4SS and DualSenseX/DSX.",
+  "description": "DualSense adaptive triggers, vehicle trigger controls and tactile feedback for Subnautica 2 (public beta v1.0.0-beta). Built for the free DualSenseX v1.4.9 with UE4SS; the author warns it is early and AI-generated, so use it at your own risk.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "UE4SS",
+    "DualSenseX v1.4.9 (DSX)"
+  ],
+  "links": {
+    "home": "https://github.com/danik546783/Subnautica2-DualSense-Mod"
+  },
+  "license": "MIT",
+  "updated": "2026-12-03"
+}

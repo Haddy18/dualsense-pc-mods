@@ -1,0 +1,26 @@
+{
+  "id": "castlevania-belmonts-curse-haptics",
+  "name": "Castlevania: Belmont's Curse DualSense Haptics",
+  "author": {
+    "name": "aminenrr",
+    "url": "https://github.com/aminenrr"
+  },
+  "games": [
+    "Castlevania: Belmont's Curse"
+  ],
+  "summary": "BepInEx plugin replacing rumble with DualSense HD haptics in Castlevania: Belmont's Curse.",
+  "description": "BepInEx 6 plugin for Castlevania: Belmont's Curse on Steam. It replaces Unity's basic rumble with DualSense HD haptics: footsteps, landings, whip, weapon hits, spells, pickups and menu navigation. Also on Nexus Mods.",
+  "features": [
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "BepInEx 6 (build 788+)",
+    "DualSense over USB"
+  ],
+  "links": {
+    "home": "https://github.com/aminenrr/Castlevania-Belmont-s-Curse-DualSense-Haptics"
+  },
+  "license": "MIT",
+  "updated": "2026-10-18"
+}

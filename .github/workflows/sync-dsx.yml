@@ -1,0 +1,44 @@
+# Manual check for new entries in the Paliverse/DSX-Mods catalog.
+# New mods are added on a branch and a pull request is opened; a maintainer reviews and merges it.
+name: sync-dsx
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import new catalog mods
+        run: python scripts/sync_dsx.py --write
+      - name: Validate
+        run: python scripts/build.py --check
+      - name: Open pull request if there are new mods
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- mods; then
+            echo "No new catalog mods; nothing to do."
+            exit 0
+          fi
+          added=$(git status --porcelain -- mods | wc -l)
+          branch="sync/dsx-catalog-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add mods
+          git commit -m "chore: import $added new DSX catalog mod(s)"
+          git push -f origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Import $added new DSX catalog mod(s)" \
+            --body "Automatic import from https://paliverse.github.io/DSX-Mods/v1/catalog.json. $added new mod(s) in mods/. A maintainer reviews and merges this PR." \
+            || gh pr edit "$branch" --title "Import $added new DSX catalog mod(s)"

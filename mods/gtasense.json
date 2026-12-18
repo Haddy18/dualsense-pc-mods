@@ -1,0 +1,30 @@
+{
+  "id": "gtasense",
+  "name": "GTASense",
+  "author": {
+    "name": "theGENreel",
+    "url": "https://github.com/theGENreel"
+  },
+  "games": [
+    "Grand Theft Auto III",
+    "Grand Theft Auto: Vice City",
+    "Grand Theft Auto: San Andreas"
+  ],
+  "summary": "DualSense adaptive triggers plugin for GTA III, Vice City and San Andreas via DSX.",
+  "description": "ASI plugin for GTA III, Vice City and San Andreas that sends adaptive-trigger effects to DSX.\n\nStatus:\n- Vice City 1.0/1.1 supported\n- San Andreas 1.0 US supported\n- GTA III in development\n\nPut the .asi and .ini files in the game's scripts folder.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX with UDP port listener enabled",
+    "Ultimate ASI Loader",
+    "GInput (GTA IV styled controls)",
+    "DualSense over USB"
+  ],
+  "links": {
+    "home": "https://github.com/theGENreel/GTASense"
+  },
+  "license": "Zlib",
+  "updated": "2023-08-07"
+}

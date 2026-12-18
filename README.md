@@ -42,9 +42,9 @@ Fields:
 
 ## Add a mod (issue form)
 
-Open an issue with the **Submit a mod** form. A maintainer reviews it and adds the `accepted` label; the `intake` workflow then turns the form into `mods/<id>.json` and opens a pull request for you.
+Open an issue with the **Submit a mod** form. The repository owner (Haddy18) reviews it and adds the `accepted` label; the `intake` workflow then turns the form into `mods/<id>.json` and opens a pull request for you. The owner reviews and merges that pull request; nothing is published without it.
 
-Labels needed in the repository: `submission`, `accepted`.
+Labels needed in the repository: `submission`, `accepted`. Pull requests from contributors also wait for the owner's review and merge; the site only deploys on pushes to `main`.
 
 ## Local preview
 
@@ -63,5 +63,6 @@ assets/app.js            filtering, search, sorting, cards
 mods/<id>.json           one file per mod (data)
 scripts/build.py         validation + static build
 scripts/issue_to_mod.py  issue form -> mods/<id>.json (intake)
-.github/workflows/       site (validate + deploy) and intake (issue -> PR)
+scripts/sync_dsx.py      imports new entries from the Paliverse/DSX-Mods catalog
+.github/workflows/       site (validate + deploy), intake (issue -> PR) and sync-dsx (manual catalog import -> PR)
 ```

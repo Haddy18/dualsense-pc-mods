@@ -1,0 +1,26 @@
+{
+  "id": "dead-space-dualsense-mod",
+  "name": "Dead Space (2023) DualSense Mod",
+  "author": {
+    "name": "tpetsas",
+    "url": "https://github.com/tpetsas"
+  },
+  "games": [
+    "Dead Space (2023)"
+  ],
+  "summary": "Adaptive triggers for every weapon in Dead Space (2023) Remake.",
+  "description": "Mod for Dead Space (2023) Remake that adds adaptive trigger effects for both L2 and R2 per weapon. Triggers are disabled in inner menus and when paused.\n\nInstaller available on GitHub releases.",
+  "features": [
+    "triggers"
+  ],
+  "ecosystem": "DSX",
+  "requires": [
+    "DSX Mod System"
+  ],
+  "links": {
+    "home": "https://github.com/tpetsas/dead-space-dualsense-mod",
+    "releases": "https://github.com/tpetsas/dead-space-dualsense-mod/releases"
+  },
+  "license": "MIT",
+  "updated": "2026-03-28"
+}

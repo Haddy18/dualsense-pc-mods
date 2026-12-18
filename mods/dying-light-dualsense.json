@@ -1,0 +1,27 @@
+{
+  "id": "dying-light-dualsense",
+  "name": "Dying Light DualSense Mod",
+  "author": {
+    "name": "WujekFoliarz",
+    "url": "https://github.com/WujekFoliarz"
+  },
+  "games": [
+    "Dying Light"
+  ],
+  "summary": "Adaptive triggers, haptics, lightbar and speaker for Dying Light 1.",
+  "description": "External mod for Dying Light 1 that adds DualSense/DualShock 4 support.\n\nFeatures:\n- Adaptive triggers\n- Haptic feedback (USB only)\n- Lightbar\n- Speaker (USB only)\n\nPut the release files next to DyingLightGame.exe. No external programs are needed. Disable Steam Input.",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Steam Input off"
+  ],
+  "links": {
+    "home": "https://github.com/WujekFoliarz/Dying-Light-1-DUALSENSE-MOD",
+    "releases": "https://github.com/WujekFoliarz/Dying-Light-1-DUALSENSE-MOD/releases"
+  },
+  "updated": "2026-03-29"
+}

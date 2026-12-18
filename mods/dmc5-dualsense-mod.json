@@ -1,0 +1,28 @@
+{
+  "id": "dmc5-dualsense-mod",
+  "name": "DMC5 DualSense",
+  "author": {
+    "name": "niczapol",
+    "url": "https://github.com/niczapol"
+  },
+  "games": [
+    "Devil May Cry 5"
+  ],
+  "summary": "Native DualSense triggers, haptics, lightbar and PlayStation UI for Devil May Cry 5.",
+  "description": "Full DualSense support for the Windows Steam version of Devil May Cry 5: adaptive triggers, advanced haptics, combat rumble, character lightbar colours, PlayStation prompts and DualSense diagrams in the controls menu. Two installers (lightweight C++ and compatibility C#); no extra software needed.",
+  "features": [
+    "triggers",
+    "haptics",
+    "rumble",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Devil May Cry 5 on Steam (Windows)"
+  ],
+  "links": {
+    "home": "https://github.com/niczapol/dmc5-dualsense-mod"
+  },
+  "license": "MIT",
+  "updated": "2026-09-05"
+}

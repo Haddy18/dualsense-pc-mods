@@ -1,0 +1,27 @@
+{
+  "id": "trucksense",
+  "name": "TruckSense",
+  "author": {
+    "name": "Lizzox",
+    "url": "https://github.com/Lizzox"
+  },
+  "games": [
+    "Euro Truck Simulator 2"
+  ],
+  "summary": "Open-source Windows companion for ETS2 with adaptive triggers and LED animations.",
+  "description": "Free Windows app for Euro Truck Simulator 2 and DualSense: adaptive triggers, LED animations, truck telemetry dashboard and a stick-drift test. Version 0.5.0 preview; install the SCS plugin for live telemetry data.",
+  "features": [
+    "triggers",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Euro Truck Simulator 2",
+    "SCS telemetry plugin for live data"
+  ],
+  "links": {
+    "home": "https://github.com/Lizzox/TruckSense"
+  },
+  "license": "MIT",
+  "updated": "2026-12-12"
+}

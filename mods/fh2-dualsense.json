@@ -1,0 +1,26 @@
+{
+  "id": "fh2-dualsense",
+  "name": "FH2 DualSense",
+  "author": {
+    "name": "aminenrr",
+    "url": "https://github.com/aminenrr"
+  },
+  "games": [
+    "Forza Horizon 2"
+  ],
+  "summary": "Adaptive triggers, HD haptics and PlayStation prompts for Forza Horizon 2 on Azimuth.",
+  "description": "Adaptive triggers and HD haptics for Forza Horizon 2 running through Azimuth.\n\n- Adaptive triggers read the game's trigger rumble levels from Azimuth\n- HD haptics play engine, road, skid, impact and shift sounds through the DualSense actuators\n- PlayStation button prompts replace the Xbox ones (backed up and restorable)\n- Small control window to toggle features and tune haptics",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Forza Horizon 2 via Azimuth"
+  ],
+  "links": {
+    "home": "https://github.com/aminenrr/FH2-DualSense"
+  },
+  "license": "MIT",
+  "updated": "2026-10-13"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "rise-haptic-pack",
+  "name": "Rise Haptic Pack",
+  "author": {
+    "name": "Fz3568",
+    "url": "https://github.com/Fz3568"
+  },
+  "games": [
+    "Monster Hunter Rise: Sunbreak"
+  ],
+  "summary": "Adaptive triggers for Long Sword and extra rumble patterns for Monster Hunter Rise.",
+  "description": "REFramework mod for Monster Hunter Rise: Sunbreak. It adds adaptive-trigger effects for the Long Sword (mapped to the game's moves) and extra rumble patterns for every weapon. It talks to the DualSense through a small bundled plugin while Steam Input handles the rest.",
+  "features": [
+    "triggers",
+    "rumble"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "REFramework",
+    "Steam Input"
+  ],
+  "links": {
+    "home": "https://github.com/Fz3568/RiseHapticPack"
+  },
+  "updated": "2026-12-16"
+}

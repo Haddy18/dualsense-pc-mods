@@ -1,0 +1,27 @@
+{
+  "id": "re4r-dualsense-enhanced",
+  "name": "RE4R DualSense Enhanced Edition",
+  "author": {
+    "name": "RomarioCyrus",
+    "url": "https://github.com/RomarioCyrus"
+  },
+  "games": [
+    "Resident Evil 4 (Remake)"
+  ],
+  "summary": "Expands RE4 Remake DualSense support: triggers, haptics, speaker, lightbar and gyro aim.",
+  "description": "Native DualSense mod for Resident Evil 4 Remake that expands the game's built-in support to PS5 level and beyond: richer adaptive triggers, wider haptics coverage, controller speaker audio, full lightbar/LED logic and gyro aim. It works alongside the game's own controller output, needs no companion software and extracts the required sounds from your installed game copy.",
+  "features": [
+    "triggers",
+    "haptics",
+    "lights"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Resident Evil 4 Remake (PC)"
+  ],
+  "links": {
+    "home": "https://github.com/RomarioCyrus/RE4R-DualSense-Enhanced-Edition",
+    "releases": "https://github.com/RomarioCyrus/RE4R-DualSense-Enhanced-Edition/releases"
+  },
+  "updated": "2026-07-24"
+}

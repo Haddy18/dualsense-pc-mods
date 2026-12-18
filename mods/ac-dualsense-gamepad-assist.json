@@ -1,0 +1,26 @@
+{
+  "id": "ac-dualsense-gamepad-assist",
+  "name": "DualSense Gamepad Assist (AC)",
+  "author": {
+    "name": "Adudumax",
+    "url": "https://github.com/Adudumax"
+  },
+  "games": [
+    "Assetto Corsa"
+  ],
+  "summary": "Assetto Corsa/CSP mod with haptics, adaptive triggers, gyro steering and steering assist.",
+  "description": "Mod for Assetto Corsa with Custom Shaders Patch. It combines steering assist, gyro steering, automatic clutch, CSP native haptics, compatibility vibration and adaptive-trigger feedback in one in-game panel.",
+  "features": [
+    "triggers",
+    "haptics"
+  ],
+  "ecosystem": "Raw HID",
+  "requires": [
+    "Assetto Corsa",
+    "Custom Shaders Patch (CSP)"
+  ],
+  "links": {
+    "home": "https://github.com/Adudumax/DualSense-Gamepad-Assist"
+  },
+  "updated": "2026-07-26"
+}
