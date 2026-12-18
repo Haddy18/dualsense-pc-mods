@@ -29,6 +29,7 @@
 
   let mods = [];
   let loading = true;
+  let initialized = false;
   let view = readView();
 
   function readView() {
@@ -116,8 +117,26 @@
     ]);
   }
 
+  function skeletonListRow() {
+    return el('article', { class: 'list-row sk-list-row skeleton', 'aria-hidden': 'true' }, [
+      el('div', { class: 'list-main' }, [
+        el('div', { class: 'list-head' }, [
+          el('span', { class: 'sk-block sk-game' }),
+          el('span', { class: 'sk-block sk-mod' }),
+          el('span', { class: 'sk-block sk-badge' }),
+        ]),
+        el('div', { class: 'list-meta' }, [el('span', { class: 'sk-block sk-line sk-short' })]),
+      ]),
+      el('div', { class: 'links list-links sk-links' }, [
+        el('span', { class: 'sk-block' }),
+        el('span', { class: 'sk-block' }),
+      ]),
+    ]);
+  }
+
   function renderSkeleton() {
-    grid.replaceChildren(...Array.from({ length: SKELETON_COUNT }, skeletonCard));
+    const make = view === 'list' ? skeletonListRow : skeletonCard;
+    grid.replaceChildren(...Array.from({ length: SKELETON_COUNT }, make));
   }
 
   function setView(next, persist) {
@@ -127,6 +146,7 @@
     viewListBtn.setAttribute('aria-pressed', String(view === 'list'));
     if (persist) saveView(view);
     if (loading) renderSkeleton();
+    else if (initialized) render();
   }
 
   function linkNode(key, url) {
@@ -179,6 +199,42 @@
     return el('article', { class: 'card', dataset: { id: mod.id } }, [coverNode(mod), el('div', { class: 'card-body' }, bodyChildren)]);
   }
 
+  function authorNode(mod) {
+    if (mod.author.url) {
+      return el('a', { href: mod.author.url, target: '_blank', rel: 'noopener noreferrer', text: mod.author.name });
+    }
+    return mod.author.name;
+  }
+
+  // Compact list row: no cover image. Game name, mod name, author, features and links.
+  function listRowNode(mod) {
+    const head = el('div', { class: 'list-head' }, [
+      el('h3', { class: 'list-title' }, [
+        el('span', { class: 'list-game', text: mod.games.join(' · ') || 'Unknown game' }),
+        el('span', { class: 'list-mod', text: mod.name }),
+      ]),
+      el('span', {
+        class: `badge eco-${mod.ecosystem}`,
+        text: ECOSYSTEM_LABELS[mod.ecosystem] || mod.ecosystem,
+      }),
+      mod.status === 'archived' ? el('span', { class: 'badge archived', text: 'Archived' }) : null,
+    ]);
+    const meta = el('p', { class: 'list-meta' }, [
+      'by ',
+      authorNode(mod),
+      mod.features.length ? ` · ${mod.features.map((f) => FEATURE_LABELS[f] || f).join(' · ')}` : '',
+    ]);
+    const links = el(
+      'div',
+      { class: 'links list-links' },
+      Object.entries(mod.links).map(([key, url]) => linkNode(key, url)),
+    );
+    return el('article', { class: 'list-row', dataset: { id: mod.id } }, [
+      el('div', { class: 'list-main' }, [head, meta]),
+      links,
+    ]);
+  }
+
   function matches(mod, state) {
     if (state.game && !mod.games.includes(state.game)) return false;
     if (state.eco && mod.ecosystem !== state.eco) return false;
@@ -224,7 +280,8 @@
   function render() {
     const state = currentState();
     const shown = sortMods(mods.filter((m) => matches(m, state)), state.sort);
-    grid.replaceChildren(...shown.map(cardNode));
+    const make = view === 'list' ? listRowNode : cardNode;
+    grid.replaceChildren(...shown.map(make));
     grid.setAttribute('aria-busy', 'false');
     empty.hidden = shown.length > 0;
     count.textContent = `Showing ${shown.length} of ${mods.length} mods`;
@@ -262,6 +319,7 @@
     .then((data) => {
       mods = Array.isArray(data.mods) ? data.mods : [];
       loading = false;
+      initialized = true;
       initFilters();
       render();
     })
