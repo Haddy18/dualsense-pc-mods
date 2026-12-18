@@ -235,13 +235,12 @@ input[type="search"]:focus, select:focus, button:focus-visible {
   font-size: .96rem;
   line-height: 1.35;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
 }
 .list-game { font-weight: 600; }
 .list-mod { color: var(--muted); font-weight: 400; font-size: .9rem; }
-.list-mod::before { content: "·"; margin-right: 8px; color: var(--border); }
 .list-meta { margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
 .list-meta a { color: var(--accent); }
 .list-links { margin-top: 0; padding-top: 0; flex: none; font-size: .82rem; }
